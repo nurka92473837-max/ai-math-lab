@@ -230,36 +230,36 @@
                   <strong>AI MATH LAB</strong> — 5-тен 11-сыныпқа дейінгі мектеп математикасы бойынша деңгейлік (A, B, C) тапсырмалар генерациялайтын, 15 сұрақтық диагностика арқылы білім деңгейін анықтайтын, GeoGebra-да графиктерді визуализациялайтын және дайын Word құжатын әзірлейтін заманауи цифрлық зертхана.
                 </p>
                 <div class="flex flex-wrap gap-3 pt-1">
-                  <button onclick="switchView('generator')" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-blue-600 to-violet-600 hover:from-blue-500 hover:to-violet-500 text-white text-sm font-bold shadow-lg shadow-blue-600/25 transition-all">
-                    <span>Тапсырма құрастыру</span>
-                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                  </button>
-                  <button onclick="switchView('adaptive')" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white text-sm font-semibold transition-all">
-                    <i data-lucide="target" class="w-4 h-4 text-emerald-400"></i>
-                    <span>Деңгейді анықтау</span>
-                  </button>
-                  <button onclick="switchView('profile')" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 text-sm font-semibold transition-all">
-                    <i data-lucide="user-circle-2" class="w-4 h-4 text-cyan-400"></i>
-                    <span>Жеке кабинет</span>
-                  </button>
-                </div>
-              </div>
-
-              <!-- Interactive Visual Showcase Card -->
+              <!-- Interactive Visual Showcase Card + Custom Photo Upload -->
               <div class="lg:col-span-5">
                 <div class="rounded-2xl bg-navy-950/90 border border-white/10 p-5 space-y-4 shadow-2xl">
-                  <div class="flex items-center justify-between">
+                  <div class="flex items-center justify-between gap-2">
                     <span class="text-xs font-bold text-cyan-300 flex items-center gap-1.5">
                       <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
-                      Интерактивті математика
+                      Жоба мұқабасы / Команда суреті
                     </span>
-                    <div class="flex gap-1.5">
-                      <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-bold">A</span>
-                      <span class="text-[10px] px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-300 font-bold">B</span>
-                      <span class="text-[10px] px-2 py-0.5 rounded-full bg-violet-500/20 text-violet-300 font-bold">C</span>
+                    <div class="flex items-center gap-1.5">
+                      <input type="file" id="home-photo-input" accept="image/*" class="hidden" onchange="handleHomePhotoUpload(event)" />
+                      <button type="button" onclick="document.getElementById('home-photo-input').click()" class="inline-flex items-center gap-1 text-[11px] px-2.5 py-1 rounded-lg bg-violet-600/30 hover:bg-violet-600/50 border border-violet-400/40 text-violet-200 font-semibold transition-all">
+                        <i data-lucide="image-plus" class="w-3.5 h-3.5"></i>
+                        <span>Өз суретімізді қою / Өзгерту</span>
+                      </button>
+                      <button type="button" id="home-photo-reset-btn" onclick="resetHomePhoto()" class="hidden text-[11px] px-2 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/35 border border-rose-400/30 text-rose-300 font-semibold transition-all" title="Суретті өшіру">
+                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                      </button>
                     </div>
                   </div>
-                  <div class="rounded-xl bg-navy-900 border border-white/5 p-3">
+
+                  <!-- Custom Photo Preview (shown when uploaded) -->
+                  <div id="home-photo-preview-wrap" class="hidden relative rounded-xl overflow-hidden border border-white/10 bg-navy-900">
+                    <img id="home-photo-img" src="" alt="Жоба суреті" class="w-full h-52 object-cover block" />
+                    <div class="absolute bottom-2 right-2 px-2.5 py-1 rounded-lg bg-navy-950/80 backdrop-blur-sm border border-white/10 text-[10px] text-slate-200 font-semibold">
+                      AI MATH LAB • Команда
+                    </div>
+                  </div>
+
+                  <!-- Default SVG Showcase (shown when no custom photo) -->
+                  <div id="home-default-visual" class="rounded-xl bg-navy-900 border border-white/5 p-3">
                     <svg viewBox="0 0 280 140" class="w-full h-36">
                       <defs>
                         <linearGradient id="waveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -279,6 +279,7 @@
                       <text x="24" y="122" fill="#6EE7B7" font-size="10" font-weight="600">y = sin(x)</text>
                     </svg>
                   </div>
+
                   <div class="grid grid-cols-3 gap-2 text-center">
                     <div class="p-2.5 rounded-xl bg-white/5 border border-white/5">
                       <div class="font-display font-extrabold text-lg text-white">5–11</div>
@@ -517,6 +518,7 @@
                   <option value="5" selected>5 тапсырма</option>
                   <option value="10">10 тапсырма</option>
                   <option value="15">15 тапсырма</option>
+                  <option value="20">20 тапсырма</option>
                 </select>
               </div>
               <div>
@@ -794,12 +796,13 @@
                     <option value="5" selected>5 есеп</option>
                     <option value="10">10 есеп</option>
                     <option value="15">15 есеп</option>
+                    <option value="20">20 есеп</option>
                   </select>
                 </div>
               </div>
 
               <button onclick="fillWordTasksBySelection()" class="w-full py-2.5 px-4 rounded-xl bg-violet-600/25 hover:bg-violet-600/35 border border-violet-500/40 text-violet-200 font-semibold text-xs transition-all">
-                ✨ Осы сынып пен тақырыпқа есептер жинағын толтыру
+                ✨ Осы параметрлер бойынша бірегей есептер жинағын жасау
               </button>
 
               <div>
@@ -1051,50 +1054,50 @@
 
   <script>
     // =========================================================
-    // 1. CURRICULUM MAP (5–11 GRADES)
+    // 1. CURRICULUM MAP (5–11 GRADES, 28 TOPICS)
     // =========================================================
     const CURRICULUM = {
       '5-сынып': [
-        'Натурал сандар және теңдеулер',
-        'Жай бөлшектер',
+        'Натурал сандар және өрнектер',
+        'Жай бөлшектермен амалдар',
         'Ондық бөлшектер',
-        'Пайыздар'
+        'Пайыз және мәтіндік есептер'
       ],
       '6-сынып': [
-        'Қатынас және пропорция',
         'Рационал сандар',
-        'Бір айнымалысы бар сызықтық теңдеулер',
-        'Сызықтық теңсіздіктер'
+        'Пропорция және масштаб',
+        'Сызықтық теңдеулер мен теңсіздіктер',
+        'Сызықтық теңдеулер жүйесі'
       ],
       '7-сынып': [
-        'Дәреже қасиеттері',
-        'Қысқаша көбейту формулалары',
+        'Дәреже және оның қасиеттері',
+        'Көпмүшелер және қысқаша көбейту формулалары',
         'Сызықтық функция',
-        'Үшбұрыштар және бұрыштар'
+        'Үшбұрыштар мен бұрыштар (Геометрия)'
       ],
       '8-сынып': [
-        'Квадрат түбір',
-        'Квадрат теңдеулер',
-        'Квадраттық функция',
-        'Пифагор теоремасы және аудандар'
+        'Квадрат түбір және иррационал өрнектер',
+        'Квадрат теңдеулер (Дискриминант, Виет)',
+        'Квадраттық теңсіздіктер',
+        'Пифагор теоремасы және төртбұрыштар'
       ],
       '9-сынып': [
         'Арифметикалық және геометриялық прогрессия',
         'Тригонометрия негіздері',
-        'Векторлар',
-        'Теңсіздіктер жүйесі'
+        'Екі айнымалысы бар теңдеулер жүйесі',
+        'Векторлар және координаталар әдісі'
       ],
       '10-сынып': [
-        'Тригонометриялық теңдеулер',
+        'Тригонометриялық теңдеулер мен теңсіздіктер',
         'Функцияның туындысы',
-        'Ықтималдық және комбинаторика',
-        'Стереометрия негіздері'
+        'Туындыны функцияны зерттеуге қолдану',
+        'Кеңістіктегі стереометрия (призма, пирамида)'
       ],
       '11-сынып': [
-        'Логарифмдер және логарифмдік теңдеулер',
+        'Логарифм және оның қасиеттері',
+        'Логарифмдік теңдеулер мен теңсіздіктер',
         'Көрсеткіштік теңдеулер',
-        'Алғашқы функция және интеграл',
-        'Айналу денелері'
+        'Алғашқы функция және анықталған интеграл'
       ]
     };
 
@@ -1109,381 +1112,845 @@
       }
       return a;
     }
+    function gcd(a, b) {
+      a = Math.abs(a); b = Math.abs(b);
+      while (b) { const t = b; b = a % b; a = t; }
+      return a || 1;
+    }
+    function fmtFrac(num, den) {
+      if (den < 0) { num = -num; den = -den; }
+      const g = gcd(num, den);
+      num /= g; den /= g;
+      if (den === 1) return `${num}`;
+      return `\\frac{${num}}{${den}}`;
+    }
+    function fmtSign(val, suffix = '') {
+      if (val === 0) return '';
+      return val > 0 ? `+ ${val}${suffix}` : `- ${Math.abs(val)}${suffix}`;
+    }
 
     // =========================================================
-    // 2. PROCEDURAL MATH ENGINE FOR ALL GRADES 5–11
+    // 2. ZERO-DUPLICATE, HIGH-VARIETY MATH ENGINE (5–11 GRADES)
     // =========================================================
+    const sessionSeenSignatures = new Set();
+
+    function normalizeSig(str) {
+      return String(str).replace(/\s+/g, '').toLowerCase();
+    }
+
     function makeOptions(correct, distractors, count = 4) {
       const set = [correct];
+      const seen = new Set([normalizeSig(correct)]);
       for (const d of distractors) {
-        if (!set.includes(d) && set.length < count) set.push(d);
+        const ns = normalizeSig(d);
+        if (!seen.has(ns) && set.length < count) {
+          seen.add(ns);
+          set.push(d);
+        }
       }
       let guard = 0;
-      while (set.length < count && guard < 20) {
+      while (set.length < count && guard < 40) {
         guard++;
-        const cand = `$${randInt(-10, 40)}$`;
-        if (!set.includes(cand)) set.push(cand);
+        const cand = `$${randInt(-15, 65)}$`;
+        const ns = normalizeSig(cand);
+        if (!seen.has(ns)) { seen.add(ns); set.push(cand); }
       }
       const shuffled = shuffle(set);
       return { options: shuffled, correctIndex: shuffled.indexOf(correct) };
     }
 
-    function generateMathProblem(grade, topic, level) {
+    function generateUniqueBatch(grade, topic, levelSel, count, useSessionMemory = true) {
+      const levels = levelSel === 'ALL' ? ['A', 'B', 'C'] : [levelSel];
+      const batch = [];
+      const batchSigs = new Set();
+
+      for (let i = 0; i < count; i++) {
+        const lvl = levels[i % levels.length];
+        let chosen = null;
+
+        // Try up to 45 times to get a completely unseen problem
+        for (let attempt = 0; attempt < 45; attempt++) {
+          const cand = generateMathProblem(grade, topic, lvl, (i + attempt) % 4);
+          const sig = normalizeSig(cand.problem);
+          if (!batchSigs.has(sig) && (!useSessionMemory || !sessionSeenSignatures.has(sig))) {
+            chosen = cand;
+            batchSigs.add(sig);
+            if (useSessionMemory) sessionSeenSignatures.add(sig);
+            break;
+          }
+        }
+        // Fallback: allow session-reused only if not in current batch
+        if (!chosen) {
+          for (let attempt = 0; attempt < 30; attempt++) {
+            const cand = generateMathProblem(grade, topic, lvl, attempt % 4);
+            const sig = normalizeSig(cand.problem);
+            if (!batchSigs.has(sig)) {
+              chosen = cand;
+              batchSigs.add(sig);
+              break;
+            }
+          }
+        }
+        if (chosen) batch.push(chosen);
+      }
+
+      if (sessionSeenSignatures.size > 400) sessionSeenSignatures.clear();
+      return batch;
+    }
+
+    function generateMathProblem(grade, topic, level, variantHint = -1) {
+      const v = variantHint >= 0 ? variantHint % 3 : randInt(0, 2);
       let problem = '', formula = '', solution = '', answer = '', criteria = '', distractors = [];
 
-      // ---- 5-СЫНЫП ----
-      if (topic === 'Натурал сандар және теңдеулер') {
-        const x = randInt(4, 18), a = randInt(2, 9), b = randInt(5, 25);
+      // ===================== 5-СЫНЫП =====================
+      if (topic === 'Натурал сандар және өрнектер') {
         if (level === 'A') {
-          const rhs = x + b;
-          problem = `Теңдеуді шешіңіз: $x + ${b} = ${rhs}$`;
-          formula = `$x = c - b$`;
-          solution = `$x = ${rhs} - ${b} = ${x}$.`;
-          answer = `$${x}$`; distractors = [`$${x + 2}$`, `$${rhs + b}$`, `$${x - 1}$`, `$${x + 5}$`];
+          if (v === 0) {
+            const a = randInt(12, 35), b = randInt(4, 9), c = randInt(15, 60);
+            const ans = a * b + c;
+            problem = `Амалдар ретін сақтап есептеңіз: $${a} \\cdot ${b} + ${c}$`;
+            formula = `Алдымен көбейту, содан соң қосу орындалады`;
+            solution = `1) $${a} \\cdot ${b} = ${a * b}$\n2) $${a * b} + ${c} = ${ans}$.`;
+            answer = `$${ans}$`; distractors = [`$${a * (b + c)}$`, `$${ans + 10}$`, `$${ans - b}$`, `$${a * b - c}$`];
+          } else if (v === 1) {
+            const x = randInt(14, 48), b = randInt(19, 65), rhs = x + b;
+            problem = `Теңдеуді шешіңіз: $x + ${b} = ${rhs}$`;
+            formula = `$x = c - b$`;
+            solution = `$x = ${rhs} - ${b} = ${x}$.`;
+            answer = `$x = ${x}$`; distractors = [`$x = ${rhs + b}$`, `$x = ${x + 2}$`, `$x = ${x - 3}$`, `$x = ${b - x}$`];
+          } else {
+            const a = randInt(4, 9), b = randInt(11, 29), c = randInt(2, 6);
+            const ans = a * b - c * 10;
+            problem = `Өрнектің мәнін табыңыз: $${a} \\cdot ${b} - ${c * 10}$`;
+            formula = `Көбейту және азайту амалдары`;
+            solution = `$${a * b} - ${c * 10} = ${ans}$.`;
+            answer = `$${ans}$`; distractors = [`$${ans + 10}$`, `$${a * b + c * 10}$`, `$${ans - 5}$`, `$${a * b}$`];
+          }
         } else if (level === 'B') {
-          const rhs = a * x + b;
-          problem = `Теңдеуді шешіңіз: $${a}x + ${b} = ${rhs}$`;
-          formula = `$ax = c - b \\implies x = \\frac{c-b}{a}$`;
-          solution = `$${a}x = ${rhs} - ${b} = ${a * x} \\implies x = ${x}$.`;
-          answer = `$${x}$`; distractors = [`$${x + 1}$`, `$${x - 2}$`, `$${a + x}$`, `$${x + 3}$`];
+          if (v === 0) {
+            const x = randInt(6, 22), a = randInt(3, 9), b = randInt(12, 45), rhs = a * x + b;
+            problem = `Теңдеуді шешіңіз: $${a}x + ${b} = ${rhs}$`;
+            formula = `$ax = c - b \\implies x = \\frac{c-b}{a}$`;
+            solution = `$${a}x = ${rhs} - ${b} = ${a * x} \\implies x = ${x}$.`;
+            answer = `$x = ${x}$`; distractors = [`$x = ${x + 2}$`, `$x = ${x - 1}$`, `$x = ${a * x}$`, `$x = ${x + a}$`];
+          } else if (v === 1) {
+            const k = randInt(3, 8), x = randInt(5, 19), b = randInt(4, 16), rhs = k * (x + b);
+            problem = `Теңдеуді шешіңіз: $${k}(x + ${b}) = ${rhs}$`;
+            formula = `$x + b = \\frac{c}{k} \\implies x = \\frac{c}{k} - b$`;
+            solution = `$x + ${b} = ${rhs} : ${k} = ${x + b} \\implies x = ${x}$.`;
+            answer = `$x = ${x}$`; distractors = [`$x = ${x + b}$`, `$x = ${x + 2}$`, `$x = ${rhs - b}$`, `$x = ${x - 2}$`];
+          } else {
+            const a = randInt(15, 35), b = randInt(12, 28), c = randInt(4, 9);
+            const ans = (a + b) * c;
+            problem = `Тиімді тәсілмен есептеңіз: $${a} \\cdot ${c} + ${b} \\cdot ${c}$`;
+            formula = `$ac + bc = (a + b)c$`;
+            solution = `$(${a} + ${b}) \\cdot ${c} = ${a + b} \\cdot ${c} = ${ans}$.`;
+            answer = `$${ans}$`; distractors = [`$${ans + c}$`, `$${(a - b) * c}$`, `$${a + b + c}$`, `$${ans - 10}$`];
+          }
         } else {
-          const k = randInt(2, 5), rhs = k * (x + b);
-          problem = `Теңдеуді шешіңіз: $${k}(x + ${b}) = ${rhs}$`;
-          formula = `$k(x + b) = c \\implies x = \\frac{c}{k} - b$`;
-          solution = `$x + ${b} = ${rhs} : ${k} = ${x + b} \\implies x = ${x}$.`;
-          answer = `$${x}$`; distractors = [`$${x + b}$`, `$${x - 1}$`, `$${x + 2}$`, `$${k * x}$`];
+          if (v === 0) {
+            const x = randInt(7, 18), a = randInt(4, 9), b = randInt(2, 5), d = randInt(10, 35);
+            const rhs = (a + b) * x - d;
+            problem = `Теңдеуді шешіңіз: $${a}x + ${b}x - ${d} = ${rhs}$`;
+            formula = `Ұқсас қосылғыштарды біріктіру: $(a+b)x = c + d$`;
+            solution = `$${a + b}x = ${rhs} + ${d} = ${(a + b) * x} \\implies x = ${x}$.`;
+            answer = `$x = ${x}$`; distractors = [`$x = ${x + 1}$`, `$x = ${x - 2}$`, `$x = ${a + b}$`, `$x = ${x + 3}$`];
+          } else if (v === 1) {
+            const v1 = randInt(55, 75), v2 = randInt(60, 85), t = randInt(3, 6);
+            const S = (v1 + v2) * t;
+            problem = `Екі қаладан бір-біріне қарама-қарсы $${v1}$ км/сағ және $${v2}$ км/сағ жылдамдықпен екі көлік шығып, $${t}$ сағаттан кейін кездесті. Қалалар арасы қанша км?`;
+            formula = `$S = (v_1 + v_2) \\cdot t$`;
+            solution = `$S = (${v1} + ${v2}) \\cdot ${t} = ${v1 + v2} \\cdot ${t} = ${S}$ км.`;
+            answer = `$${S}$ км`; distractors = [`$${Math.abs(v1 - v2) * t}$ км`, `$${v1 * t + v2}$ км`, `$${S + 30}$ км`, `$${v1 + v2}$ км`];
+          } else {
+            const x = randInt(8, 20), k = randInt(3, 6), m = randInt(5, 15);
+            const total = x + k * x + m;
+            problem = `Үш жәшікте барлығы $${total}$ кг алма бар. Екінші жәшікте біріншіге қарағанда $${k}$ есе көп, ал үшіншіде $${m}$ кг алма бар. Бірінші жәшікте неше кг алма бар?`;
+            formula = `$x + kx + m = S$`;
+            solution = `$(1 + ${k})x = ${total} - ${m} = ${(k + 1) * x} \\implies x = ${x}$ кг.`;
+            answer = `$${x}$ кг`; distractors = [`$${k * x}$ кг`, `$${x + 2}$ кг`, `$${x + m}$ кг`, `$${x - 1}$ кг`];
+          }
         }
-        criteria = 'Белгісіз компонентті табу ережесін дұрыс қолданады.';
-      } else if (topic === 'Жай бөлшектер') {
-        const d = pick([5, 7, 9, 11, 13]);
-        const n1 = randInt(1, d - 3), n2 = randInt(1, d - n1 - 1);
+        criteria = 'Амалдар ретін және теңдеу шешу алгоритмін дұрыс қолданады.';
+      }
+
+      else if (topic === 'Жай бөлшектермен амалдар') {
         if (level === 'A') {
-          problem = `Қосындыны есептеңіз: $\\frac{${n1}}{${d}} + \\frac{${n2}}{${d}}$`;
-          formula = `$\\frac{a}{c} + \\frac{b}{c} = \\frac{a+b}{c}$`;
-          solution = `$\\frac{${n1} + ${n2}}{${d}} = \\frac{${n1 + n2}}{${d}}$.`;
-          answer = `$\\frac{${n1 + n2}}{${d}}$`;
-          distractors = [`$\\frac{${n1 + n2}}{${2 * d}}$`, `$\\frac{${n1 * n2}}{${d}}$`, `$\\frac{${n1 + n2 + 1}}{${d}}$`, `$1$`];
+          const d = pick([7, 9, 11, 13, 15, 17]);
+          const n1 = randInt(2, Math.floor(d / 2)), n2 = randInt(1, d - n1 - 1);
+          if (v === 0) {
+            problem = `Қосындыны есептеңіз: $\\frac{${n1}}{${d}} + \\frac{${n2}}{${d}}$`;
+            formula = `$\\frac{a}{c} + \\frac{b}{c} = \\frac{a+b}{c}$`;
+            solution = `$\\frac{${n1} + ${n2}}{${d}} = ${fmtFrac(n1 + n2, d)}$.`;
+            answer = `$${fmtFrac(n1 + n2, d)}$`;
+            distractors = [`$\\frac{${n1 + n2}}{${2 * d}}$`, `$\\frac{${n1 * n2}}{${d}}$`, `$${fmtFrac(n1 + n2 + 1, d)}$`, `$1$`];
+          } else {
+            const k = randInt(3, 9), N = d * k;
+            problem = `$${N}$ санының $\\frac{${n1}}{${d}}$ бөлігін табыңыз.`;
+            formula = `$N \\cdot \\frac{a}{b} = (N : b) \\cdot a$`;
+            solution = `$(${N} : ${d}) \\cdot ${n1} = ${k} \\cdot ${n1} = ${k * n1}$.`;
+            answer = `$${k * n1}$`; distractors = [`$${k * (n1 + 1)}$`, `$${N - k * n1}$`, `$${k * n1 + d}$`, `$${k}$`];
+          }
         } else if (level === 'B') {
-          const k = randInt(2, 5), num = d * k;
-          problem = `$${num}$ санының $\\frac{${n1}}{${d}}$ бөлігін табыңыз.`;
-          formula = `$N \\cdot \\frac{a}{b}$`;
-          solution = `$${num} : ${d} \\cdot ${n1} = ${k} \\cdot ${n1} = ${k * n1}$.`;
-          answer = `$${k * n1}$`; distractors = [`$${k * (n1 + 1)}$`, `$${num - n1}$`, `$${k * n1 + 2}$`, `$${k}$`];
+          const d1 = pick([3, 4, 5, 6]), d2 = pick([4, 5, 6, 8].filter(x => x !== d1));
+          const n1 = randInt(1, d1 - 1), n2 = randInt(1, d2 - 1);
+          const num = n1 * d2 + n2 * d1, den = d1 * d2;
+          problem = `Ортақ бөлімге келтіріп есептеңіз: $\\frac{${n1}}{${d1}} + \\frac{${n2}}{${d2}}$`;
+          formula = `$\\frac{a}{b} + \\frac{c}{d} = \\frac{ad + bc}{bd}$`;
+          solution = `$\\frac{${n1} \\cdot ${d2} + ${n2} \\cdot ${d1}}{${den}} = \\frac{${num}}{${den}} = ${fmtFrac(num, den)}$.`;
+          answer = `$${fmtFrac(num, den)}$`;
+          distractors = [`$\\frac{${n1 + n2}}{${d1 + d2}}$`, `$${fmtFrac(num + 1, den)}$`, `$${fmtFrac(Math.abs(n1 * d2 - n2 * d1), den)}$`, `$1$`];
         } else {
-          const a = randInt(2, 4), b = randInt(1, 3);
-          const ansN = a * d + n1 - (b * d - n2);
-          problem = `Өрнектің мәнін табыңыз: $${a}\\frac{${n1}}{${d}} + \\frac{${n2}}{${d}}$`;
-          formula = `Аралас сандарды қосу`;
-          solution = `$${a} + \\frac{${n1} + ${n2}}{${d}} = ${a}\\frac{${n1 + n2}}{${d}}$.`;
-          answer = `$${a}\\frac{${n1 + n2}}{${d}}$`;
-          distractors = [`$${a + 1}\\frac{${n1 + n2}}{${d}}$`, `$${a}\\frac{${n1 + n2}}{${2 * d}}$`, `$${a}\\frac{${n1}}{${d}}$`, `$${a + n1}$`];
+          const d1 = pick([4, 5, 6]), d2 = pick([3, 5, 7].filter(x => x !== d1));
+          const w1 = randInt(2, 5), w2 = randInt(1, 3);
+          const n1 = randInt(1, d1 - 1), n2 = randInt(1, d2 - 1);
+          const num = (w1 * d1 + n1) * d2 + (w2 * d2 + n2) * d1, den = d1 * d2;
+          problem = `Аралас сандарды қосып, қысқартыңыз: $${w1}\\frac{${n1}}{${d1}} + ${w2}\\frac{${n2}}{${d2}}$`;
+          formula = `Бүтін бөліктерін және бөлшек бөліктерін бөлек қосу`;
+          solution = `Бұрыс бөлшекке айналдырып қоссақ: $${fmtFrac(num, den)}$.`;
+          answer = `$${fmtFrac(num, den)}$`;
+          distractors = [`$${w1 + w2}\\frac{${n1 + n2}}{${d1 + d2}}$`, `$${fmtFrac(num + d1, den)}$`, `$${fmtFrac(num - d2, den)}$`, `$${w1 + w2 + 1}$`];
         }
-        criteria = 'Жай бөлшектермен амалдарды дұрыс орындайды.';
-      } else if (topic === 'Ондық бөлшектер') {
-        const a = randInt(12, 45) / 10, b = randInt(11, 35) / 10;
-        const sum = +(a + b).toFixed(1), prod = +(a * 2).toFixed(1);
+        criteria = 'Жай және аралас бөлшектермен амалдарды дұрыс орындайды.';
+      }
+
+      else if (topic === 'Ондық бөлшектер') {
+        const a = +(randInt(14, 68) / 10).toFixed(1), b = +(randInt(12, 49) / 10).toFixed(1);
         if (level === 'A') {
-          problem = `Есептеңіз: $${a} + ${b}$`;
+          const ans = +(a + b).toFixed(1);
+          problem = `Қосындыны табыңыз: $${a} + ${b}$`;
           formula = `Үтірді үтірдің астына жазып қосу`;
-          solution = `$${a} + ${b} = ${sum}$.`;
-          answer = `$${sum}$`; distractors = [`$${+(sum + 0.1).toFixed(1)}$`, `$$${+(sum + 1).toFixed(1)}$`, `$${+(Math.abs(a - b)).toFixed(1)}$`, `$${+(sum - 0.2).toFixed(1)}$`];
+          solution = `$${a} + ${b} = ${ans}$.`;
+          answer = `$${ans}$`; distractors = [`$${+(ans + 0.2).toFixed(1)}$`, `$${+(ans + 1).toFixed(1)}$`, `$${+(Math.abs(a - b)).toFixed(1)}$`, `$${+(ans - 0.1).toFixed(1)}$`];
         } else if (level === 'B') {
-          const k = pick([2, 4, 5]);
-          const ans = +(a * k).toFixed(1);
-          problem = `Көбейтіндіні табыңыз: $${a} \\cdot ${k}$`;
-          formula = `Ондық бөлшекті натурал санға көбейту`;
+          const k = +(randInt(12, 35) / 10).toFixed(1), ans = +(a * k).toFixed(2);
+          problem = `Көбейтіндіні есептеңіз: $${a} \\cdot ${k}$`;
+          formula = `Ондық бөлшектерді көбейту`;
           solution = `$${a} \\cdot ${k} = ${ans}$.`;
-          answer = `$${ans}$`; distractors = [`$${+(ans + 1).toFixed(1)}$`, `$${+(ans / 10).toFixed(2)}$`, `$${+(ans - 0.5).toFixed(1)}$`, `$${+(a + k).toFixed(1)}$`];
+          answer = `$${ans}$`; distractors = [`$${+(ans * 10).toFixed(1)}$`, `$${+(ans + 0.5).toFixed(2)}$`, `$${+(ans - 0.4).toFixed(2)}$`, `$${+(a + k).toFixed(1)}$`];
         } else {
-          const ans = +(sum * 2).toFixed(1);
-          problem = `Өрнектің мәнін табыңыз: $(${a} + ${b}) \\cdot 2$`;
-          formula = `Амалдар реті`;
-          solution = `1) $${a} + ${b} = ${sum}$\n2) $${sum} \\cdot 2 = ${ans}$.`;
-          answer = `$${ans}$`; distractors = [`$${sum}$`, `$${+(ans + 1).toFixed(1)}$`, `$${+(ans - 1).toFixed(1)}$`, `$${+(a * 2 + b).toFixed(1)}$`];
+          const k = pick([0.4, 0.5, 1.2, 1.5, 2.5]), x = +(randInt(15, 45) / 10).toFixed(1);
+          const rhs = +(k * x + b).toFixed(2);
+          problem = `Теңдеуді шешіңіз: $${k}x + ${b} = ${rhs}$`;
+          formula = `$x = \\frac{${rhs} - ${b}}{${k}}$`;
+          solution = `$${k}x = ${+(rhs - b).toFixed(2)} \\implies x = ${x}$.`;
+          answer = `$x = ${x}$`; distractors = [`$x = ${+(x + 0.5).toFixed(1)}$`, `$x = ${+(x * 10).toFixed(1)}$`, `$x = ${+(x - 0.4).toFixed(1)}$`, `$x = ${+(rhs - b).toFixed(2)}$`];
         }
-        criteria = 'Ондық бөлшектерді қосу және көбейту ережелерін сақтайды.';
-      } else if (topic === 'Пайыздар') {
-        const p = pick([10, 20, 25, 30, 40, 50]);
-        const base = pick([80, 120, 200, 240, 300, 400]);
-        const val = (base * p) / 100;
+        criteria = 'Ондық бөлшектермен амалдар мен теңдеулерді дәл орындайды.';
+      }
+
+      else if (topic === 'Пайыз және мәтіндік есептер') {
+        const p = pick([15, 20, 25, 30, 35, 40]);
+        const base = pick([120, 160, 200, 240, 320, 400, 500]);
+        const part = (base * p) / 100;
         if (level === 'A') {
           problem = `$${base}$ санының $${p}\\%$-ын табыңыз.`;
           formula = `$\\frac{N \\cdot p}{100}$`;
-          solution = `$\\frac{${base} \\cdot ${p}}{100} = ${val}$.`;
-          answer = `$${val}$`; distractors = [`$${val + 10}$`, `$${val / 2}$`, `$${base - val}$`, `$${p}$`];
+          solution = `$\\frac{${base} \\cdot ${p}}{100} = ${part}$.`;
+          answer = `$${part}$`; distractors = [`$${part + 10}$`, `$${base - part}$`, `$${part / 2}$`, `$${p}$`];
         } else if (level === 'B') {
-          const newPrice = base - val;
-          problem = `Бағасы $${base}$ тг болатын тауар $${p}\\%$ арзандады. Жаңа бағасын табыңыз.`;
-          formula = `$S_{жаңа} = S - \\frac{S \\cdot p}{100}$`;
-          solution = `Жеңілдік: $${val}$ тг. Жаңа баға: $${base} - ${val} = ${newPrice}$ тг.`;
-          answer = `$${newPrice}$ тг`; distractors = [`$${val}$ тг`, `$${base + val}$ тг`, `$${newPrice + 10}$ тг`, `$${base - p}$ тг`];
+          const newP = base - part;
+          problem = `Бағасы $${base}$ тг болатын кітап $${p}\\%$ арзандады. Жаңа бағасын табыңыз.`;
+          formula = `$S_{жаңа} = S \\cdot (1 - \\frac{p}{100})$`;
+          solution = `Жеңілдік: $${part}$ тг. Жаңа баға: $${base} - ${part} = ${newP}$ тг.`;
+          answer = `$${newP}$ тг`; distractors = [`$${part}$ тг`, `$${base + part}$ тг`, `$${newP + 15}$ тг`, `$${base - p}$ тг`];
         } else {
-          const ans = (val * 100) / p;
-          problem = `$${p}\\%$-ы $${val}$-ге тең болатын санды табыңыз.`;
-          formula = `$N = \\frac{b \\cdot 100}{p}$`;
-          solution = `$N = \\frac{${val} \\cdot 100}{${p}} = ${ans}$.`;
-          answer = `$${ans}$`; distractors = [`$${val * 2}$`, `$${ans + 20}$`, `$${ans / 2}$`, `$${val + p}$`];
+          const p2 = pick([10, 20]);
+          const after1 = base * (100 + p) / 100;
+          const finalP = +(after1 * (100 - p2) / 100).toFixed(1);
+          problem = `Тауар бағасы $${base}$ тг еді. Алдымен $${p}\\%$ қымбаттап, кейін жаңа бағадан $${p2}\\%$ арзандады. Соңғы бағасын табыңыз.`;
+          formula = `$S_{соңғы} = S \\cdot (1 + \\frac{p_1}{100}) \\cdot (1 - \\frac{p_2}{100})$`;
+          solution = `1) Қымбаттаған соң: $${after1}$ тг.\n2) Арзандаған соң: $${after1} \\cdot ${(100 - p2) / 100} = ${finalP}$ тг.`;
+          answer = `$${finalP}$ тг`; distractors = [`$${base * (100 + p - p2) / 100}$ тг`, `$${after1}$ тг`, `$${+(finalP + 12).toFixed(1)}$ тг`, `$${base}$ тг`];
         }
-        criteria = 'Санның пайызын және пайызы бойынша санды дұрыс табады.';
+        criteria = 'Пайыздық өзгерістер мен көпқадамды мәтіндік есептерді дұрыс шешеді.';
       }
 
-      // ---- 6-СЫНЫП ----
-      else if (topic === 'Қатынас және пропорция') {
-        const a = randInt(2, 6), b = randInt(3, 8), k = randInt(2, 5);
-        const c = a * k, x = b * k;
-        problem = `Пропорцияның белгісіз мүшесін табыңыз: $${a} : ${b} = ${c} : x$`;
-        formula = `$a \\cdot x = b \\cdot c \\implies x = \\frac{bc}{a}$`;
-        solution = `$x = \\frac{${b} \\cdot ${c}}{${a}} = ${x}$.`;
-        answer = `$${x}$`; distractors = [`$${x + 2}$`, `$${x - 2}$`, `$${a * b}$`, `$${c + b}$`];
-        criteria = 'Пропорцияның негізгі қасиетін дұрыс қолданады.';
-      } else if (topic === 'Рационал сандар') {
-        const a = -randInt(4, 15), b = randInt(3, 12);
+      // ===================== 6-СЫНЫП =====================
+      else if (topic === 'Рационал сандар') {
+        const a = -randInt(6, 24), b = randInt(5, 19), c = -randInt(2, 7);
         if (level === 'A') {
           const ans = a + b;
-          problem = `Есептеңіз: $${a} + ${b}$`;
+          problem = `Өрнектің мәнін есептеңіз: $${a} + ${b}$`;
           formula = `Таңбалары әртүрлі сандарды қосу`;
           solution = `$${a} + ${b} = ${ans}$.`;
           answer = `$${ans}$`; distractors = [`$${-ans}$`, `$${a - b}$`, `$${ans + 2}$`, `$${Math.abs(a) + b}$`];
         } else if (level === 'B') {
-          const c = -randInt(2, 6), ans = a * c;
-          problem = `Көбейтіндіні табыңыз: $(${a}) \\cdot (${c})$`;
-          formula = `$(-) \\cdot (-) = (+)$`;
-          solution = `$(${a}) \\cdot (${c}) = ${ans}$.`;
-          answer = `$${ans}$`; distractors = [`$${-ans}$`, `$${a + c}$`, `$${ans + 4}$`, `$${ans - 2}$`];
-        } else {
-          const c = -randInt(2, 5), ans = a + b * c;
-          problem = `Өрнектің мәнін табыңыз: $${a} + ${b} \\cdot (${c})$`;
-          formula = `Алдымен көбейту, содан соң қосу`;
+          const ans = a + b * c;
+          problem = `Есептеңіз: $${a} + ${b} \\cdot (${c})$`;
+          formula = `Көбейтудің таңба ережесі: $(+)\\cdot(-)=(-)$`;
           solution = `$${b} \\cdot (${c}) = ${b * c}$, содан кейін $${a} + (${b * c}) = ${ans}$.`;
-          answer = `$${ans}$`; distractors = [`$${(a + b) * c}$`, `$${-ans}$`, `$${ans + 5}$`, `$${a - b * c}$`];
-        }
-        criteria = 'Теріс және оң сандармен амалдарды таңба ережесімен орындайды.';
-      } else if (topic === 'Бір айнымалысы бар сызықтық теңдеулер') {
-        const x = randInt(-6, 9), a = randInt(3, 7), c = randInt(1, 2);
-        const b = randInt(2, 10), d = (a - c) * x + b;
-        problem = `Сызықтық теңдеуді шешіңіз: $${a}x + ${b} = ${c}x + ${d}$`;
-        formula = `Айнымалыларды сол жаққа, сандарды оң жаққа жинау`;
-        solution = `$${a}x - ${c}x = ${d} - ${b} \\implies ${a - c}x = ${d - b} \\implies x = ${x}$.`;
-        answer = `$x = ${x}$`; distractors = [`$x = ${-x}$`, `$x = ${x + 1}$`, `$x = ${x - 2}$`, `$x = ${d - b}$`];
-        criteria = 'Сызықтық теңдеуді теңбе-тең түрлендіріп шешеді.';
-      } else if (topic === 'Сызықтық теңсіздіктер') {
-        const k = level === 'A' ? randInt(2, 5) : -randInt(2, 5);
-        const x0 = randInt(-4, 6), rhs = k * x0;
-        if (k > 0) {
-          problem = `Теңсіздікті шешіңіз: $${k}x > ${rhs}$`;
-          formula = `Оң санға бөлгенде таңба сақталады`;
-          solution = `$x > ${rhs} : ${k} \\implies x > ${x0}$.`;
-          answer = `$x > ${x0}$`; distractors = [`$x < ${x0}$`, `$x \\ge ${x0}$`, `$x > ${-x0}$`, `$x > ${x0 + 1}$`];
+          answer = `$${ans}$`; distractors = [`$${(a + b) * c}$`, `$${-ans}$`, `$${a - b * c}$`, `$${ans + 6}$`];
         } else {
-          problem = `Теңсіздікті шешіңіз: $${k}x \\ge ${rhs}$`;
-          formula = `Теріс санға бөлгенде теңсіздік таңбасы қарама-қарсыға өзгереді`;
-          solution = `$x \\le ${rhs} : (${k}) \\implies x \\le ${x0}$.`;
-          answer = `$x \\le ${x0}$`; distractors = [`$x \\ge ${x0}$`, `$x < ${x0}$`, `$x \\le ${-x0}$`, `$x \\ge ${-x0}$`];
+          const m = randInt(3, 12), ans = Math.abs(a) - Math.abs(c) * m;
+          problem = `Модульді ескеріп есептеңіз: $|${a}| - |${c}| \\cdot ${m}$`;
+          formula = `$|-k| = k$`;
+          solution = `$${Math.abs(a)} - ${Math.abs(c)} \\cdot ${m} = ${Math.abs(a)} - ${Math.abs(c) * m} = ${ans}$.`;
+          answer = `$${ans}$`; distractors = [`$${a - c * m}$`, `$${Math.abs(a) + Math.abs(c) * m}$`, `$${-ans}$`, `$${ans + 4}$`];
         }
-        criteria = 'Сызықтық теңсіздік таңбасының ережесін дұрыс қолданады.';
+        criteria = 'Рационал сандар және модульмен амалдарды таңба ережесімен орындайды.';
       }
 
-      // ---- 7-СЫНЫП ----
-      else if (topic === 'Дәреже қасиеттері') {
-        const base = pick([2, 3, 5]);
-        const m = randInt(4, 8), n = randInt(2, 5), k = randInt(2, m + n - 2);
-        const exp = m + n - k, val = Math.pow(base, exp);
-        problem = `Өрнектің мәнін есептеңіз: $\\frac{${base}^{${m}} \\cdot ${base}^{${n}}}{${base}^{${k}}}$`;
-        formula = `$a^m \\cdot a^n = a^{m+n},\\; \\frac{a^m}{a^n} = a^{m-n}$`;
-        solution = `$${base}^{${m} + ${n} - ${k}} = ${base}^{${exp}} = ${val}$.`;
-        answer = `$${val}$`; distractors = [`$${base * exp}$`, `$${Math.pow(base, exp + 1)}$`, `$${exp}$`, `$${val + base}$`];
-        criteria = 'Натурал көрсеткішті дәреже қасиеттерін қолданады.';
-      } else if (topic === 'Қысқаша көбейту формулалары') {
-        const a = randInt(2, 7);
+      else if (topic === 'Пропорция және масштаб') {
+        const a = randInt(2, 7), b = randInt(3, 9), k = randInt(2, 6);
         if (level === 'A') {
-          problem = `Көпмүше түрінде жазыңыз: $(x + ${a})^2$`;
-          formula = `$(a + b)^2 = a^2 + 2ab + b^2$`;
-          solution = `$x^2 + 2 \\cdot ${a}x + ${a}^2 = x^2 + ${2 * a}x + ${a * a}$.`;
-          answer = `$x^2 + ${2 * a}x + ${a * a}$`;
-          distractors = [`$x^2 + ${a * a}$`, `$x^2 + ${a}x + ${a * a}$`, `$x^2 - ${2 * a}x + ${a * a}$`, `$x^2 + ${2 * a}x + ${2 * a}$`];
+          const c = a * k, x = b * k;
+          problem = `Пропорцияның белгісіз мүшесін табыңыз: $${a} : ${b} = ${c} : x$`;
+          formula = `$x = \\frac{b \\cdot c}{a}$`;
+          solution = `$x = \\frac{${b} \\cdot ${c}}{${a}} = ${x}$.`;
+          answer = `$x = ${x}$`; distractors = [`$x = ${x + 3}$`, `$x = ${x - 2}$`, `$x = ${a * b}$`, `$x = ${c + b}$`];
+        } else if (level === 'B') {
+          const cm = randInt(3, 12), scaleKm = pick([2, 5, 10, 25]);
+          const dist = cm * scaleKm;
+          problem = `Масштабы $1 : ${scaleKm * 100000}$ картада екі қаланың арасы $${cm}$ см. Нақты арақашықтық неше км?`;
+          formula = `$1\\text{ км} = 100000\\text{ см}$`;
+          solution = `$${cm} \\cdot ${scaleKm} = ${dist}$ км.`;
+          answer = `$${dist}$ км`; distractors = [`$${dist * 10}$ км`, `$${dist / 2}$ км`, `$${cm + scaleKm}$ км`, `$${dist + 10}$ км`];
         } else {
-          const b = randInt(1, 5), v1 = a + b, v2 = a - b;
+          const w1 = randInt(4, 8), d1 = randInt(6, 12);
+          const w2 = w1 * 2, d2 = d1 / 2;
+          problem = `$${w1}$ жұмысшы бір тапсырманы $${d1}$ күнде орындайды. Сол тапсырманы $${w2}$ жұмысшы неше күнде бітіреді? (Кері пропорционалдық)`;
+          formula = `$w_1 \\cdot d_1 = w_2 \\cdot d_2$`;
+          solution = `$d_2 = \\frac{${w1} \\cdot ${d1}}{${w2}} = ${d2}$ күн.`;
+          answer = `$${d2}$ күн`; distractors = [`$${d1 * 2}$ күн`, `$${d2 + 2}$ күн`, `$${d1 - 2}$ күн`, `$${w2}$ күн`];
+        }
+        criteria = 'Тура және кері пропорционалдықты, масштабты дұрыс қолданады.';
+      }
+
+      else if (topic === 'Сызықтық теңдеулер мен теңсіздіктер') {
+        if (level === 'A') {
+          const x = randInt(-7, 9), a = randInt(4, 8), c = randInt(1, 3), b = randInt(3, 12);
+          const d = (a - c) * x + b;
+          problem = `Сызықтық теңдеуді шешіңіз: $${a}x + ${b} = ${c}x + ${d}$`;
+          formula = `Айнымалыларды сол жаққа, сандарды оң жаққа жинау`;
+          solution = `$${a - c}x = ${d - b} \\implies x = ${x}$.`;
+          answer = `$x = ${x}$`; distractors = [`$x = ${-x}$`, `$x = ${x + 1}$`, `$x = ${x - 2}$`, `$x = ${d - b}$`];
+        } else if (level === 'B') {
+          const k = -randInt(2, 6), x0 = randInt(-5, 7), b = randInt(3, 12), rhs = k * x0 + b;
+          problem = `Теңсіздікті шешіңіз: $${k}x + ${b} \\ge ${rhs}$`;
+          formula = `Теріс санға бөлгенде теңсіздік таңбасы өзгереді`;
+          solution = `$${k}x \\ge ${rhs - b} \\implies x \\le ${x0}$.`;
+          answer = `$x \\le ${x0}$`; distractors = [`$x \\ge ${x0}$`, `$x < ${x0}$`, `$x \\le ${-x0}$`, `$x \\ge ${-x0}$`];
+        } else {
+          const x = randInt(-4, 7), a = randInt(2, 5), b = randInt(1, 6), c = randInt(2, 4);
+          const rhs = a * (x - b) + c * x;
+          problem = `Жақшаны ашып теңдеуді шешіңіз: $${a}(x - ${b}) + ${c}x = ${rhs}$`;
+          formula = `$a(x-b) = ax - ab$`;
+          solution = `$${a}x - ${a * b} + ${c}x = ${rhs} \\implies ${a + c}x = ${rhs + a * b} \\implies x = ${x}$.`;
+          answer = `$x = ${x}$`; distractors = [`$x = ${x + 1}$`, `$x = ${-x}$`, `$x = ${x - 2}$`, `$x = ${x + b}$`];
+        }
+        criteria = 'Сызықтық теңдеулер мен теңсіздіктерді теңбе-тең түрлендіріп шешеді.';
+      }
+
+      else if (topic === 'Сызықтық теңдеулер жүйесі') {
+        const x = randInt(-4, 7), y = randInt(-4, 7);
+        if (level === 'A') {
+          const s = x + y, d = x - y;
+          problem = `Жүйені қосу тәсілімен шешіңіз: $\\begin{cases} x + y = ${s} \\\\ x - y = ${d} \\end{cases}$`;
+          formula = `Екі теңдеуді мүшелеп қосу: $2x = s + d$`;
+          solution = `$2x = ${s + d} \\implies x = ${x},\\; y = ${y}$.`;
+          answer = `$(${x};\\; ${y})$`; distractors = [`$(${y};\\; ${x})$`, `$(${-x};\\; ${y})$`, `$(${x + 1};\\; ${y - 1})$`, `$(${x};\\; ${-y})$`];
+        } else {
+          const a = randInt(2, 4), b = randInt(2, 3);
+          const r1 = a * x + y, r2 = x + b * y;
+          problem = `Теңдеулер жүйесін шешіңіз: $\\begin{cases} ${a}x + y = ${r1} \\\\ x + ${b}y = ${r2} \\end{cases}$`;
+          formula = `Алмастыру тәсілі: $y = ${r1} - ${a}x$`;
+          solution = `Бірінші теңдеуден $y = ${r1} - ${a}x$ өрнегін екіншісіне қойсақ: $x = ${x},\\; y = ${y}$.`;
+          answer = `$(${x};\\; ${y})$`; distractors = [`$(${y};\\; ${x})$`, `$(${x + 1};\\; ${y})$`, `$(${x};\\; ${y + 1})$`, `$(${-x};\\; ${-y})$`];
+        }
+        criteria = 'Сызықтық теңдеулер жүйесін қосу және алмастыру әдістерімен шешеді.';
+      }
+
+      // ===================== 7-СЫНЫП =====================
+      else if (topic === 'Дәреже және оның қасиеттері') {
+        const base = pick([2, 3, 5]);
+        if (level === 'A') {
+          const m = randInt(4, 9), n = randInt(2, 5), k = randInt(2, m + n - 2);
+          const exp = m + n - k, val = Math.pow(base, exp);
+          problem = `Өрнектің мәнін есептеңіз: $\\frac{${base}^{${m}} \\cdot ${base}^{${n}}}{${base}^{${k}}}$`;
+          formula = `$a^m \\cdot a^n = a^{m+n},\\; \\frac{a^m}{a^n} = a^{m-n}$`;
+          solution = `$${base}^{${m} + ${n} - ${k}} = ${base}^{${exp}} = ${val}$.`;
+          answer = `$${val}$`; distractors = [`$${base * exp}$`, `$${Math.pow(base, exp + 1)}$`, `$${exp}$`, `$${val + base}$`];
+        } else if (level === 'B') {
+          const m = randInt(2, 4), n = randInt(2, 3), k = m * n - randInt(1, 3);
+          const exp = m * n - k, val = Math.pow(base, exp);
+          problem = `Есептеңіз: $\\frac{(${base}^{${m}})^{${n}}}{${base}^{${k}}}$`;
+          formula = `$(a^m)^n = a^{mn}$`;
+          solution = `$\\frac{${base}^{${m * n}}}{${base}^{${k}}} = ${base}^{${exp}} = ${val}$.`;
+          answer = `$${val}$`; distractors = [`$${Math.pow(base, m + n - k)}$`, `$${val * base}$`, `$${exp}$`, `$${base * m * n}$`];
+        } else {
+          const p = randInt(3, 6), q = randInt(2, 4);
+          const val = Math.pow(2, p - q + 2);
+          problem = `Өрнекті ықшамдап есептеңіз: $\\frac{4 \\cdot 2^{${p}} \\cdot 3^{${q}}}{6^{${q}}}$`;
+          formula = `$(ab)^n = a^n b^n$`;
+          solution = `$\\frac{2^2 \\cdot 2^{${p}} \\cdot 3^{${q}}}{2^{${q}} \\cdot 3^{${q}}} = 2^{${p + 2 - q}} = ${val}$.`;
+          answer = `$${val}$`; distractors = [`$${val / 2}$`, `$${val * 2}$`, `$${Math.pow(2, p)}$`, `$${p + q}$`];
+        }
+        criteria = 'Бүтін көрсеткішті дәреже қасиеттерін тиімді қолданады.';
+      }
+
+      else if (topic === 'Көпмүшелер және қысқаша көбейту формулалары') {
+        const a = randInt(2, 8);
+        if (level === 'A') {
+          problem = `Көпмүше түрінде жазыңыз: $(x - ${a})^2$`;
+          formula = `$(a - b)^2 = a^2 - 2ab + b^2$`;
+          solution = `$x^2 - ${2 * a}x + ${a * a}$.`;
+          answer = `$x^2 - ${2 * a}x + ${a * a}$`;
+          distractors = [`$x^2 - ${a * a}$`, `$x^2 - ${a}x + ${a * a}$`, `$x^2 + ${2 * a}x + ${a * a}$`, `$x^2 - ${2 * a}x - ${a * a}$`];
+        } else if (level === 'B') {
+          const b = randInt(2, 6), v1 = a + b + 20, v2 = a - b + 20;
           const ans = v1 * v1 - v2 * v2;
           problem = `Қысқаша көбейту формуласымен есептеңіз: $${v1}^2 - ${v2}^2$`;
           formula = `$a^2 - b^2 = (a - b)(a + b)$`;
-          solution = `$(${v1} - ${v2})(${v1} + ${v2}) = ${2 * b} \\cdot ${2 * a} = ${ans}$.`;
-          answer = `$${ans}$`; distractors = [`$${2 * a}$`, `$${ans + 4}$`, `$${v1 - v2}$`, `$${ans - 2}$`];
+          solution = `$(${v1} - ${v2})(${v1} + ${v2}) = ${v1 - v2} \\cdot ${v1 + v2} = ${ans}$.`;
+          answer = `$${ans}$`; distractors = [`$${v1 + v2}$`, `$${ans + 10}$`, `$${(v1 - v2) * (v1 - v2)}$`, `$${ans - 4}$`];
+        } else {
+          const x = randInt(2, 6), ans = x * x * x - 8;
+          problem = `Өрнекті ықшамдап, $x = ${x}$ болғандағы мәнін табыңыз: $(x - 2)(x^2 + 2x + 4)$`;
+          formula = `$(a - b)(a^2 + ab + b^2) = a^3 - b^3$`;
+          solution = `Формула бойынша $x^3 - 8$. $x = ${x}$ қойсақ: $${x}^3 - 8 = ${ans}$.`;
+          answer = `$${ans}$`; distractors = [`$${x * x * x + 8}$`, `$${ans + 4}$`, `$${x * x - 4}$`, `$${ans - 2}$`];
         }
-        criteria = 'Қысқаша көбейту формулаларын дұрыс түрлендіреді.';
-      } else if (topic === 'Сызықтық функция') {
-        const k = randInt(2, 6), b = randInt(-5, 7), x = randInt(-3, 5);
-        const y = k * x + b;
-        const bStr = b >= 0 ? `+ ${b}` : `- ${Math.abs(b)}`;
-        problem = `$y = ${k}x ${bStr}$ функциясының $x = ${x}$ болғандағы мәнін табыңыз.`;
-        formula = `$y(x) = kx + b$`;
-        solution = `$y = ${k} \\cdot (${x}) ${bStr} = ${y}$.`;
-        answer = `$${y}$`; distractors = [`$${y + k}$`, `$$${-y}$`, `$${y - 2}$`, `$${k + b}$`];
-        criteria = 'Аргументтің берілген мәні бойынша функция мәнін табады.';
-      } else if (topic === 'Үшбұрыштар және бұрыштар') {
-        const a = randInt(35, 75), b = randInt(30, 75);
-        const c = 180 - a - b;
-        problem = `Үшбұрыштың екі бұрышы $${a}^\\circ$ және $${b}^\\circ$. Үшінші бұрышын табыңыз.`;
-        formula = `$\\alpha + \\beta + \\gamma = 180^\\circ$`;
-        solution = `$\\gamma = 180^\\circ - (${a}^\\circ + ${b}^\\circ) = ${c}^\\circ$.`;
-        answer = `$${c}^\\circ$`; distractors = [`$${c + 10}^\\circ$`, `$${180 - a}^\\circ$`, `$${c - 10}^\\circ$`, `$${a + b}^\\circ$`];
-        criteria = 'Үшбұрыштың ішкі бұрыштарының қосындысы теоремасын қолданады.';
+        criteria = 'Қысқаша көбейту формулаларын түрлендіру мен есептеуде дұрыс қолданады.';
       }
 
-      // ---- 8-СЫНЫП ----
-      else if (topic === 'Квадрат түбір') {
-        const a = randInt(3, 12), b = randInt(2, 9);
-        const ans = a + b;
-        problem = `Өрнектің мәнін есептеңіз: $\\sqrt{${a * a}} + \\sqrt{${b * b}}$`;
-        formula = `$\\sqrt{a^2} = |a|$`;
-        solution = `$${a} + ${b} = ${ans}$.`;
-        answer = `$${ans}$`; distractors = [`$${a * a + b * b}$`, `$${ans + 1}$`, `$${Math.abs(a - b)}$`, `$${a * b}$`];
-        criteria = 'Арифметикалық квадрат түбірдің анықтамасын қолданады.';
-      } else if (topic === 'Квадрат теңдеулер') {
-        const r1 = randInt(1, 6), r2 = level === 'A' ? randInt(1, 5) : randInt(-5, -1);
+      else if (topic === 'Сызықтық функция') {
+        const k = randInt(-5, 6) || 2, b = randInt(-6, 7), x = randInt(-4, 5);
+        const y = k * x + b;
+        if (level === 'A') {
+          problem = `$y = ${k}x ${fmtSign(b)}$ функциясының $x = ${x}$ болғандағы мәнін табыңыз.`;
+          formula = `$y(x) = kx + b$`;
+          solution = `$y = ${k} \\cdot (${x}) ${fmtSign(b)} = ${y}$.`;
+          answer = `$${y}$`; distractors = [`$${y + k}$`, `$${-y}$`, `$${y - 2}$`, `$${k + b}$`];
+        } else if (level === 'B') {
+          const k2 = pick([2, 3, 4, 5]), x0 = randInt(-4, 5), b2 = -k2 * x0;
+          problem = `$y = ${k2}x ${fmtSign(b2)}$ функциясы графигінің $Ox$ осімен қиылысу нүктесін табыңыз.`;
+          formula = `$Ox$ осімен қиылысқанда $y = 0$`;
+          solution = `$${k2}x ${fmtSign(b2)} = 0 \\implies x = ${x0}$. Нүкте: $(${x0};\\; 0)$.`;
+          answer = `$(${x0};\\; 0)$`; distractors = [`$(0;\\; ${x0})$`, `$(${-x0};\\; 0)$`, `$(0;\\; ${b2})$`, `$(${x0 + 1};\\; 0)$`];
+        } else {
+          const k1 = randInt(2, 5), k2 = k1 - randInt(1, 3), ix = randInt(-3, 4);
+          const b1 = randInt(-4, 5), iy = k1 * ix + b1, b2 = iy - k2 * ix;
+          problem = `$y = ${k1}x ${fmtSign(b1)}$ және $y = ${k2}x ${fmtSign(b2)}$ түзулерінің қиылысу нүктесінің абсциссасын ($x$) табыңыз.`;
+          formula = `$k_1 x + b_1 = k_2 x + b_2$`;
+          solution = `$${k1}x ${fmtSign(b1)} = ${k2}x ${fmtSign(b2)} \\implies ${k1 - k2}x = ${b2 - b1} \\implies x = ${ix}$.`;
+          answer = `$x = ${ix}$`; distractors = [`$x = ${iy}$`, `$x = ${-ix}$`, `$x = ${ix + 1}$`, `$x = ${ix - 2}$`];
+        }
+        criteria = 'Сызықтық функцияның графигі мен қиылысу нүктелерін дәл анықтайды.';
+      }
+
+      else if (topic === 'Үшбұрыштар мен бұрыштар (Геометрия)') {
+        if (level === 'A') {
+          const a = randInt(32, 74), b = randInt(35, 76), c = 180 - a - b;
+          problem = `Үшбұрыштың екі бұрышы $${a}^\\circ$ және $${b}^\\circ$. Үшінші бұрышын табыңыз.`;
+          formula = `$\\alpha + \\beta + \\gamma = 180^\\circ$`;
+          solution = `$\\gamma = 180^\\circ - (${a}^\\circ + ${b}^\\circ) = ${c}^\\circ$.`;
+          answer = `$${c}^\\circ$`; distractors = [`$${c + 10}^\\circ$`, `$${180 - a}^\\circ$`, `$${c - 10}^\\circ$`, `$${a + b}^\\circ$`];
+        } else if (level === 'B') {
+          const top = pick([40, 50, 64, 72, 84, 100]), baseA = (180 - top) / 2;
+          problem = `Теңбүйірлі үшбұрыштың төбесіндегі бұрышы $${top}^\\circ$. Табанындағы бұрыштарын табыңыз.`;
+          formula = `$\\alpha = \\frac{180^\\circ - \\beta}{2}$`;
+          solution = `$\\alpha = \\frac{180^\\circ - ${top}^\\circ}{2} = ${baseA}^\\circ$.`;
+          answer = `$${baseA}^\\circ$`; distractors = [`$${180 - top}^\\circ$`, `$${top}^\\circ$`, `$${baseA + 5}^\\circ$`, `$${baseA - 10}^\\circ$`];
+        } else {
+          const k = randInt(10, 20), a = 2 * k, b = 3 * k, c = 4 * k;
+          problem = `Үшбұрыштың ішкі бұрыштары $2 : 3 : 4$ қатынасында. Ең үлкен бұрышының сыртқы бұрышын табыңыз.`;
+          formula = `$2x + 3x + 4x = 180^\\circ,\\; \\gamma_{сыртқы} = 180^\\circ - \\gamma$`;
+          solution = `$9x = 180^\\circ \\implies x = 20^\\circ$. Ең үлкен бұрыш $4 \\cdot 20^\\circ = 80^\\circ$. Сыртқы бұрышы: $180^\\circ - 80^\\circ = 100^\\circ$.`;
+          answer = `$100^\\circ$`; distractors = [`$80^\\circ$`, `$120^\\circ$`, `$60^\\circ$`, `$140^\\circ$`];
+        }
+        criteria = 'Үшбұрыштың ішкі және сыртқы бұрыштарының қасиеттерін қолданады.';
+      }
+
+      // ===================== 8-СЫНЫП =====================
+      else if (topic === 'Квадрат түбір және иррационал өрнектер') {
+        if (level === 'A') {
+          const a = randInt(4, 13), b = randInt(3, 11), ans = a + b;
+          problem = `Есептеңіз: $\\sqrt{${a * a}} + \\sqrt{${b * b}}$`;
+          formula = `$\\sqrt{a^2} = |a|$`;
+          solution = `$${a} + ${b} = ${ans}$.`;
+          answer = `$${ans}$`; distractors = [`$${a * a + b * b}$`, `$${ans + 2}$`, `$${Math.abs(a - b)}$`, `$${a * b}$`];
+        } else if (level === 'B') {
+          const k = pick([2, 3, 5]), a = randInt(2, 5), b = randInt(2, 5);
+          const ans = a + b;
+          problem = `Өрнекті ықшамдаңыз: $\\sqrt{${a * a * k}} + \\sqrt{${b * b * k}}$`;
+          formula = `$\\sqrt{m^2 k} = m\\sqrt{k}$`;
+          solution = `$${a}\\sqrt{${k}} + ${b}\\sqrt{${k}} = ${ans}\\sqrt{${k}}$.`;
+          answer = `$${ans}\\sqrt{${k}}$`;
+          distractors = [`$${a * b}\\sqrt{${k}}$`, `$\\sqrt{${(a * a + b * b) * k}}$`, `$${ans + 1}\\sqrt{${k}}$`, `$${ans}$`];
+        } else {
+          const a = randInt(3, 8), b = randInt(2, 6);
+          const ans = a * a - b;
+          problem = `Өрнектің мәнін есептеңіз: $(${a} - \\sqrt{${b}})(${a} + \\sqrt{${b}})$`;
+          formula = `$(a - b)(a + b) = a^2 - b^2$`;
+          solution = `$${a}^2 - (\\sqrt{${b}})^2 = ${a * a} - ${b} = ${ans}$.`;
+          answer = `$${ans}$`; distractors = [`$${a - b}$`, `$${a * a + b}$`, `$${ans + 2}$`, `$${a * a - b * b}$`];
+        }
+        criteria = 'Квадрат түбірдің қасиеттерін және иррационал өрнектерді түрлендіруді меңгерген.';
+      }
+
+      else if (topic === 'Квадрат теңдеулер (Дискриминант, Виет)') {
+        const r1 = randInt(1, 7), r2 = randInt(-6, -1);
         const b = -(r1 + r2), c = r1 * r2, D = b * b - 4 * c;
-        const bStr = b === 0 ? '' : b > 0 ? `+ ${b}x` : `- ${Math.abs(b)}x`;
-        const cStr = c >= 0 ? `+ ${c}` : `- ${Math.abs(c)}`;
-        problem = `Квадрат теңдеудің түбірлерін табыңыз: $x^2 ${bStr} ${cStr} = 0$`;
-        formula = `$D = b^2 - 4ac,\\; x_{1,2} = \\frac{-b \\pm \\sqrt{D}}{2a}$`;
-        solution = `$D = (${b})^2 - 4 \\cdot 1 \\cdot (${c}) = ${D}$.\nТүбірлері: $x_1 = ${r1},\\; x_2 = ${r2}$.`;
-        answer = `$x_1 = ${r1};\\; x_2 = ${r2}$`;
-        distractors = [`$x_1 = ${-r1};\\; x_2 = ${-r2}$`, `$x_1 = ${r1 + 1};\\; x_2 = ${r2}$`, `$x = ${r1}$`, `Түбірі жоқ`];
-        criteria = 'Дискриминант немесе Виет теоремасын дұрыс қолданады.';
-      } else if (topic === 'Квадраттық функция') {
-        const h = randInt(-4, 5), k = randInt(-5, 6);
-        const b = -2 * h, c = h * h + k;
-        const bStr = b === 0 ? '' : b > 0 ? `+ ${b}x` : `- ${Math.abs(b)}x`;
-        const cStr = c >= 0 ? `+ ${c}` : `- ${Math.abs(c)}`;
-        problem = `$y = x^2 ${bStr} ${cStr}$ параболасы төбесінің координаталарын табыңыз.`;
-        formula = `$x_0 = -\\frac{b}{2a},\\; y_0 = y(x_0)$`;
-        solution = `$x_0 = -\\frac{${b}}{2} = ${h}$, $y_0 = (${h})^2 ${bStr.replace('x', `\\cdot(${h})`)} ${cStr} = ${k}$.`;
-        answer = `$(${h};\\; ${k})$`;
-        distractors = [`$(${-h};\\; ${k})$`, `$(${h};\\; ${-k})$`, `$(${k};\\; ${h})$`, `$(${h + 1};\\; ${k})$`];
-        criteria = 'Парабола төбесінің формуласын дұрыс есептейді.';
-      } else if (topic === 'Пифагор теоремасы және аудандар') {
-        const triples = [[3, 4, 5], [6, 8, 10], [5, 12, 13], [8, 15, 17], [9, 12, 15]];
+        if (level === 'A') {
+          problem = `Квадрат теңдеудің түбірлерін табыңыз: $x^2 ${fmtSign(b, 'x')} ${fmtSign(c)} = 0$`;
+          formula = `$D = b^2 - 4ac,\\; x_{1,2} = \\frac{-b \\pm \\sqrt{D}}{2a}$`;
+          solution = `$D = (${b})^2 - 4(${c}) = ${D}$. Түбірлері: $x_1 = ${r1},\\; x_2 = ${r2}$.`;
+          answer = `$x_1 = ${r1};\\; x_2 = ${r2}$`;
+          distractors = [`$x_1 = ${-r1};\\; x_2 = ${-r2}$`, `$x_1 = ${r1 + 1};\\; x_2 = ${r2}$`, `$x = ${r1}$`, `Түбірі жоқ`];
+        } else if (level === 'B') {
+          const sumSq = r1 * r1 + r2 * r2;
+          problem = `$x^2 ${fmtSign(b, 'x')} ${fmtSign(c)} = 0$ теңдеуінің түбірлері $x_1, x_2$ болса, $x_1^2 + x_2^2$ өрнегінің мәнін Виет теоремасымен табыңыз.`;
+          formula = `$x_1^2 + x_2^2 = (x_1 + x_2)^2 - 2x_1 x_2$`;
+          solution = `$x_1 + x_2 = ${-b},\\; x_1 x_2 = ${c}$. Онда $(${-b})^2 - 2(${c}) = ${sumSq}$.`;
+          answer = `$${sumSq}$`; distractors = [`$${b * b + 2 * c}$`, `$${b * b}$`, `$${sumSq + 4}$`, `$${Math.abs(r1 - r2)}$`];
+        } else {
+          const k = randInt(2, 5), p = 2 * k;
+          problem = `$x^2 - px + ${k * k} = 0$ квадрат теңдеуінің тек бір ғана түбірі (екеуі тең) болатындай оң $p$ параметрін табыңыз.`;
+          formula = `$D = 0 \\iff p^2 - 4ac = 0$`;
+          solution = `$D = p^2 - 4 \\cdot ${k * k} = 0 \\implies p^2 = ${4 * k * k} \\implies p = ${p}$ ($p > 0$).`;
+          answer = `$p = ${p}$`; distractors = [`$p = ${k}$`, `$p = ${k * k}$`, `$p = ${p + 2}$`, `$p = ${4 * k}$`];
+        }
+        criteria = 'Дискриминант, Виет теоремасы және параметрлі квадрат теңдеулерді дұрыс шешеді.';
+      }
+
+      else if (topic === 'Квадраттық теңсіздіктер') {
+        const r1 = randInt(-5, 1), r2 = r1 + randInt(2, 6);
+        const b = -(r1 + r2), c = r1 * r2;
+        if (level === 'A') {
+          problem = `Квадраттық теңсіздікті шешіңіз: $(x - ${r1})(x - ${r2}) < 0$`;
+          formula = `Интервалдар әдісі`;
+          solution = `Түбірлері $x_1 = ${r1},\\; x_2 = ${r2}$. Теріс мәндер аралығы: $(${r1};\\; ${r2})$.`;
+          answer = `$(${r1};\\; ${r2})$`;
+          distractors = [`$(-\\infty;\\; ${r1}) \\cup (${r2};\\; +\\infty)$`, `$[${r1};\\; ${r2}]$`, `$(${-r2};\\; ${-r1})$`, `$(${r1};\\; +\\infty)$`];
+        } else if (level === 'B') {
+          problem = `Теңсіздікті шешіңіз: $x^2 ${fmtSign(b, 'x')} ${fmtSign(c)} \\ge 0$`;
+          formula = `Түбірлерін тауып, парабола тармақтары бойынша аралықты анықтау`;
+          solution = `Түбірлері: $${r1}$ және $${r2}$. Жауабы: $(-\\infty;\\; ${r1}] \\cup [${r2};\\; +\\infty)$.`;
+          answer = `$(-\\infty;\\; ${r1}] \\cup [${r2};\\; +\\infty)$`;
+          distractors = [`$[${r1};\\; ${r2}]$`, `$(${r1};\\; ${r2})$`, `$(-\\infty;\\; ${r1}) \\cup (${r2};\\; +\\infty)$`, `$\\mathbb{R}$`];
+        } else {
+          const countInt = (r2 - r1 - 1);
+          problem = `$x^2 ${fmtSign(b, 'x')} ${fmtSign(c)} < 0$ теңсіздігін қанағаттандыратын бүтін шешімдер санын табыңыз.`;
+          formula = `$(r_1; r_2)$ аралығындағы бүтін сандар саны: $r_2 - r_1 - 1$`;
+          solution = `Шешімі: $(${r1};\\; ${r2})$. Бүтін сандар саны: $${r2} - (${r1}) - 1 = ${countInt}$.`;
+          answer = `$${countInt}$`; distractors = [`$${countInt + 2}$`, `$${countInt + 1}$`, `$${Math.max(1, countInt - 1)}$`, `$${r2 - r1}$`];
+        }
+        criteria = 'Квадраттық теңсіздіктерді интервалдар әдісімен дәл шешеді.';
+      }
+
+      else if (topic === 'Пифагор теоремасы және төртбұрыштар') {
+        const triples = [[3, 4, 5], [6, 8, 10], [5, 12, 13], [8, 15, 17], [9, 12, 15], [7, 24, 25]];
         const [a, b, c] = pick(triples);
         if (level === 'A') {
           problem = `Тікбұрышты үшбұрыштың катеттері $${a}$ см және $${b}$ см. Гипотенузасын табыңыз.`;
           formula = `$c = \\sqrt{a^2 + b^2}$`;
           solution = `$c = \\sqrt{${a}^2 + ${b}^2} = \\sqrt{${a * a + b * b}} = ${c}$ см.`;
           answer = `$${c}$ см`; distractors = [`$${a + b}$ см`, `$${c + 2}$ см`, `$${c - 1}$ см`, `$${a * b / 2}$ см`];
+        } else if (level === 'B') {
+          const d1 = a * 2, d2 = b * 2, S = (d1 * d2) / 2;
+          problem = `Ромбының диагональдары $${d1}$ см және $${d2}$ см. Оның қабырғасын табыңыз.`;
+          formula = `$a = \\sqrt{(\\frac{d_1}{2})^2 + (\\frac{d_2}{2})^2}$`;
+          solution = `Жарты диагональдар $${a}$ см және $${b}$ см. Қабырғасы: $\\sqrt{${a}^2 + ${b}^2} = ${c}$ см.`;
+          answer = `$${c}$ см`; distractors = [`$${c * 2}$ см`, `$${a + b}$ см`, `$${S}$ см`, `$${c + 3}$ см`];
         } else {
-          const S = (a * b) / 2;
-          problem = `Тікбұрышты үшбұрыштың катеттері $${a}$ см және $${b}$ см. Оның ауданын табыңыз.`;
-          formula = `$S = \\frac{1}{2}ab$`;
-          solution = `$S = \\frac{${a} \\cdot ${b}}{2} = ${S}\\text{ см}^2$.`;
-          answer = `$${S}\\text{ см}^2$`; distractors = [`$${a * b}\\text{ см}^2$`, `$${c}\\text{ см}^2$`, `$${S + 4}\\text{ см}^2$`, `$${a + b + c}\\text{ см}^2$`];
+          const base1 = randInt(6, 12), base2 = base1 + 2 * a, S = ((base1 + base2) / 2) * b;
+          problem = `Теңбүйірлі трапецияның табандары $${base1}$ см және $${base2}$ см, ал бүйір қабырғасы $${c}$ см. Трапецияның ауданын табыңыз.`;
+          formula = `$h = \\sqrt{c^2 - (\\frac{b_2 - b_1}{2})^2},\\; S = \\frac{b_1 + b_2}{2} \\cdot h$`;
+          solution = `Биіктігі: $h = \\sqrt{${c}^2 - ${a}^2} = ${b}$ см. Ауданы: $S = \\frac{${base1} + ${base2}}{2} \\cdot ${b} = ${S}\\text{ см}^2$.`;
+          answer = `$${S}\\text{ см}^2$`; distractors = [`$${(base1 + base2) * b}\\text{ см}^2$`, `$${base1 * b}\\text{ см}^2$`, `$${S + 10}\\text{ см}^2$`, `$${b}\\text{ см}^2$`];
         }
-        criteria = 'Пифагор теоремасы мен аудан формуласын дұрыс қолданады.';
+        criteria = 'Пифагор теоремасын үшбұрыштар мен төртбұрыштарда қолданады.';
       }
 
-      // ---- 9-СЫНЫП ----
+      // ===================== 9-СЫНЫП =====================
       else if (topic === 'Арифметикалық және геометриялық прогрессия') {
-        const a1 = randInt(2, 8), d = randInt(2, 6), n = randInt(5, 10);
-        const an = a1 + (n - 1) * d;
-        problem = `Арифметикалық прогрессияда $a_1 = ${a1}$, $d = ${d}$. $a_{${n}}$ мүшесін табыңыз.`;
-        formula = `$a_n = a_1 + (n - 1)d$`;
-        solution = `$a_{${n}} = ${a1} + (${n} - 1) \\cdot ${d} = ${an}$.`;
-        answer = `$${an}$`; distractors = [`$${an + d}$`, `$${an - d}$`, `$${a1 + n * d}$`, `$${a1 * n}$`];
-        criteria = 'Прогрессияның n-ші мүшесінің формуласын қолданады.';
-      } else if (topic === 'Тригонометрия негіздері') {
-        const items = [
-          { p: '$\\sin^2\\alpha + \\cos^2\\alpha + 2\\sin 30^\\circ$ өрнегінің мәнін табыңыз.', f: '$\\sin^2\\alpha + \\cos^2\\alpha = 1,\\; \\sin 30^\\circ = 0.5$', s: '$1 + 2 \\cdot 0.5 = 2$.', a: '$2$', d: ['$1$', '$3$', '$0$', '$1.5$'] },
-          { p: '$2\\sin 15^\\circ \\cos 15^\\circ$ өрнегінің мәнін есептеңіз.', f: '$\\sin 2\\alpha = 2\\sin\\alpha\\cos\\alpha$', s: '$\\sin 30^\\circ = 0.5$.', a: '$0.5$', d: ['$1$', '$\\frac{\\sqrt{3}}{2}$', '$0$', '$\\frac{\\sqrt{2}}{2}$'] },
-          { p: '$\\cos 60^\\circ + \\operatorname{tg} 45^\\circ$ өрнегінің мәнін табыңыз.', f: '$\\cos 60^\\circ = 0.5,\\; \\operatorname{tg} 45^\\circ = 1$', s: '$0.5 + 1 = 1.5$.', a: '$1.5$', d: ['$1$', '$2$', '$0.5$', '$2.5$'] }
-        ];
-        const it = pick(items);
-        problem = it.p; formula = it.f; solution = it.s; answer = it.a; distractors = it.d;
-        criteria = 'Негізгі тригонометриялық тепе-теңдіктерді қолданады.';
-      } else if (topic === 'Векторлар') {
-        const x1 = randInt(1, 5), y1 = randInt(1, 5), x2 = randInt(-3, 5), y2 = randInt(-3, 5);
-        const dot = x1 * x2 + y1 * y2;
-        problem = `$\\vec{a}(${x1};\\; ${y1})$ және $\\vec{b}(${x2};\\; ${y2})$ векторларының скаляр көбейтіндісін табыңыз.`;
-        formula = `$\\vec{a} \\cdot \\vec{b} = x_1 x_2 + y_1 y_2$`;
-        solution = `$${x1} \\cdot (${x2}) + ${y1} \\cdot (${y2}) = ${dot}$.`;
-        answer = `$${dot}$`; distractors = [`$${dot + 2}$`, `$${x1 + x2 + y1 + y2}$`, `$${dot - 3}$`, `$${-dot}$`];
-        criteria = 'Векторлардың скаляр көбейтіндісін дұрыс есептейді.';
-      } else if (topic === 'Теңсіздіктер жүйесі') {
-        const a = randInt(-3, 3), b = a + randInt(3, 7);
-        problem = `Теңсіздіктер жүйесін шешіңіз: $\\begin{cases} x > ${a} \\\\ x \\le ${b} \\end{cases}$`;
-        formula = `Екі аралықтың қиылысуын табу`;
-        solution = `Жүйенің шешімі: $(${a};\\; ${b}]$.`;
-        answer = `$(${a};\\; ${b}]$`; distractors = [`$[${a};\\; ${b}]$`, `$(${a};\\; ${b})$`, `$(-\\infty;\\; ${b}]$`, `$(${a};\\; +\\infty)$`];
-        criteria = 'Теңсіздіктер жүйесінің шешімдер жиынын дұрыс жазады.';
+        const a1 = randInt(2, 9), d = randInt(2, 7), n = randInt(6, 12);
+        if (level === 'A') {
+          const an = a1 + (n - 1) * d;
+          problem = `Арифметикалық прогрессияда $a_1 = ${a1}$, $d = ${d}$. $a_{${n}}$ мүшесін табыңыз.`;
+          formula = `$a_n = a_1 + (n - 1)d$`;
+          solution = `$a_{${n}} = ${a1} + ${n - 1} \\cdot ${d} = ${an}$.`;
+          answer = `$${an}$`; distractors = [`$${an + d}$`, `$${an - d}$`, `$${a1 + n * d}$`, `$${a1 * n}$`];
+        } else if (level === 'B') {
+          const Sn = ((2 * a1 + (n - 1) * d) * n) / 2;
+          problem = `Арифметикалық прогрессияда $a_1 = ${a1}$, $d = ${d}$. Алғашқы $${n}$ мүшесінің қосындысын ($S_{${n}}$) табыңыз.`;
+          formula = `$S_n = \\frac{2a_1 + (n-1)d}{2} \\cdot n$`;
+          solution = `$S_{${n}} = \\frac{${2 * a1} + ${n - 1} \\cdot ${d}}{2} \\cdot ${n} = ${Sn}$.`;
+          answer = `$${Sn}$`; distractors = [`$${Sn + n}$`, `$${Sn - d}$`, `$${a1 + (n - 1) * d}$`, `$${Sn * 2}$`];
+        } else {
+          const b1 = randInt(2, 5), q = pick([2, 3]), k = 4;
+          const Sk = (b1 * (Math.pow(q, k) - 1)) / (q - 1);
+          problem = `Геометриялық прогрессияда $b_1 = ${b1}$, еселігі $q = ${q}$. Алғашқы $${k}$ мүшесінің қосындысын ($S_{${k}}$) табыңыз.`;
+          formula = `$S_n = \\frac{b_1(q^n - 1)}{q - 1}$`;
+          solution = `$S_{${k}} = \\frac{${b1}(${q}^{${k}} - 1)}{${q} - 1} = ${Sk}$.`;
+          answer = `$${Sk}$`; distractors = [`$${b1 * Math.pow(q, k - 1)}$`, `$${Sk + b1}$`, `$${Sk - q}$`, `$${b1 * Math.pow(q, k)}$`];
+        }
+        criteria = 'Арифметикалық және геометриялық прогрессия формулаларын қолданады.';
       }
 
-      // ---- 10-СЫНЫП ----
-      else if (topic === 'Тригонометриялық теңдеулер') {
-        const items = [
-          { p: '$\\cos x = \\frac{\\sqrt{2}}{2}$ теңдеуін шешіңіз.', f: '$x = \\pm\\arccos a + 2\\pi k$', s: '$x = \\pm\\frac{\\pi}{4} + 2\\pi k,\\; k \\in \\mathbb{Z}$.', a: '$\\pm\\frac{\\pi}{4} + 2\\pi k$', d: ['$\\pm\\frac{\\pi}{3} + 2\\pi k$', '$\\frac{\\pi}{4} + \\pi k$', '$\\pm\\frac{\\pi}{6} + 2\\pi k$', '$\\pi k$'] },
-          { p: '$\\sin x = \\frac{1}{2}$ теңдеуін шешіңіз.', f: '$x = (-1)^k \\arcsin a + \\pi k$', s: '$x = (-1)^k \\frac{\\pi}{6} + \\pi k,\\; k \\in \\mathbb{Z}$.', a: '$(-1)^k\\frac{\\pi}{6} + \\pi k$', d: ['$\\pm\\frac{\\pi}{6} + 2\\pi k$', '$(-1)^k\\frac{\\pi}{3} + \\pi k$', '$\\frac{\\pi}{6} + 2\\pi k$', '$\\frac{\\pi}{2} + 2\\pi k$'] },
-          { p: '$\\operatorname{tg} x = 1$ теңдеуін шешіңіз.', f: '$x = \\operatorname{arctg} a + \\pi k$', s: '$x = \\frac{\\pi}{4} + \\pi k,\\; k \\in \\mathbb{Z}$.', a: '$\\frac{\\pi}{4} + \\pi k$', d: ['$\\frac{\\pi}{4} + 2\\pi k$', '$\\frac{\\pi}{3} + \\pi k$', '$\\pm\\frac{\\pi}{4} + \\pi k$', '$\\frac{\\pi}{2} + \\pi k$'] }
-        ];
-        const it = pick(items);
-        problem = it.p; formula = it.f; solution = it.s; answer = it.a; distractors = it.d;
-        criteria = 'Қарапайым тригонометриялық теңдеудің жалпы шешімін жазады.';
-      } else if (topic === 'Функцияның туындысы') {
-        const k = randInt(2, 5), n = randInt(2, 4), m = randInt(1, 7);
-        problem = `$f(x) = ${k}x^{${n}} - ${m}x + 5$ функциясының туындысын табыңыз.`;
-        formula = `$(x^n)' = n x^{n-1},\\; C' = 0$`;
-        solution = `$f'(x) = ${k * n}x^{${n - 1}} - ${m}$.`;
-        answer = `$${k * n}x^{${n - 1}} - ${m}$`;
-        distractors = [`$${k * n}x^{${n}} - ${m}$`, `$${k}x^{${n - 1}} - ${m}$`, `$${k * n}x^{${n - 1}} + 5$`, `$${k * n}x^{${n - 1}}$`];
-        criteria = 'Дәрежелік функцияның туындысын табу ережесін қолданады.';
-      } else if (topic === 'Ықтималдық және комбинаторика') {
-        const n = randInt(4, 6);
-        let fact = 1; for (let i = 2; i <= n; i++) fact *= i;
-        problem = `$P_{${n}} = ${n}!$ алмастырулар санын есептеңіз.`;
-        formula = `$P_n = n! = 1 \\cdot 2 \\cdots n$`;
-        solution = `$${n}! = ${fact}$.`;
-        answer = `$${fact}$`; distractors = [`$${fact / 2}$`, `$${n * n}$`, `$${fact + n}$`, `$${fact * 2}$`];
-        criteria = 'Комбинаторика формуласын дұрыс есептейді.';
-      } else if (topic === 'Стереометрия негіздері') {
-        const a = randInt(3, 8);
-        const V = a * a * a;
-        problem = `Қыры $${a}$ см болатын кубтың көлемін табыңыз.`;
-        formula = `$V = a^3$`;
-        solution = `$V = ${a}^3 = ${V}\\text{ см}^3$.`;
-        answer = `$${V}\\text{ см}^3$`; distractors = [`$${6 * a * a}\\text{ см}^3$`, `$${a * a}\\text{ см}^3$`, `$${3 * a}\\text{ см}^3$`, `$${V + a}\\text{ см}^3$`];
-        criteria = 'Кеңістіктік фигураның көлемін дұрыс есептейді.';
+      else if (topic === 'Тригонометрия негіздері') {
+        const k = randInt(2, 6);
+        if (level === 'A') {
+          const ans = 1 + k;
+          problem = `Өрнектің мәнін есептеңіз: $\\sin^2\\alpha + \\cos^2\\alpha + ${2 * k}\\sin 30^\\circ$`;
+          formula = `$\\sin^2\\alpha + \\cos^2\\alpha = 1,\\; \\sin 30^\\circ = 0.5$`;
+          solution = `$1 + ${2 * k} \\cdot 0.5 = 1 + ${k} = ${ans}$.`;
+          answer = `$${ans}$`; distractors = [`$${ans + 1}$`, `$${2 * k}$`, `$${k}$`, `$${ans - 2}$`];
+        } else if (level === 'B') {
+          const ans = k * 2;
+          problem = `Өрнектің мәнін табыңыз: $${4 * k}\\sin 15^\\circ \\cos 15^\\circ + ${k}$`;
+          formula = `$\\sin 2\\alpha = 2\\sin\\alpha\\cos\\alpha$`;
+          solution = `$${2 * k}\\sin 30^\\circ + ${k} = ${2 * k} \\cdot 0.5 + ${k} = ${ans}$.`;
+          answer = `$${ans}$`; distractors = [`$${k}$`, `$${3 * k}$`, `$${4 * k}$`, `$${ans + 1}$`];
+        } else {
+          const ans = 1;
+          problem = `Егер $\\sin\\alpha = \\frac{3}{5}$ және $\\alpha \\in (\\frac{\\pi}{2};\\; \\pi)$ болса, $\\cos\\alpha + \\frac{4}{5}$ өрнегінің мәнін табыңыз.`;
+          formula = `II ширекте $\\cos\\alpha < 0$, $\\cos\\alpha = -\\sqrt{1 - \\sin^2\\alpha}$`;
+          solution = `$\\cos\\alpha = -\\sqrt{1 - \\frac{9}{25}} = -\\frac{4}{5}$. Онда $-\\frac{4}{5} + \\frac{4}{5} = 0$.`;
+          answer = `$0$`; distractors = [`$\\frac{8}{5}$`, `$-\\frac{8}{5}$`, `$1$`, `$\\frac{4}{5}$`];
+        }
+        criteria = 'Тригонометриялық тепе-теңдіктер мен ширек таңбаларын дұрыс қолданады.';
       }
 
-      // ---- 11-СЫНЫП ----
-      else if (topic === 'Логарифмдер және логарифмдік теңдеулер') {
-        const base = pick([2, 3, 4]), exp = randInt(2, 3), shift = randInt(1, 6);
-        const xVal = Math.pow(base, exp) + shift;
-        problem = `Логарифмдік теңдеуді шешіңіз: $\\log_{${base}}(x - ${shift}) = ${exp}$`;
-        formula = `$\\log_a b = c \\iff b = a^c\\; (b > 0)$`;
-        solution = `ММЖ: $x > ${shift}$. $x - ${shift} = ${base}^{${exp}} = ${Math.pow(base, exp)} \\implies x = ${xVal}$.`;
-        answer = `$x = ${xVal}$`; distractors = [`$x = ${Math.pow(base, exp) - shift}$`, `$x = ${base * exp + shift}$`, `$x = ${xVal + 1}$`, `$x = ${shift}$`];
-        criteria = 'ММЖ шартын ескеріп, логарифмдік теңдеуді шешеді.';
-      } else if (topic === 'Көрсеткіштік теңдеулер') {
-        const base = pick([2, 3, 5]), p = randInt(2, 4), shift = randInt(1, 5);
-        const rhs = Math.pow(base, p), xVal = p + shift;
-        problem = `Көрсеткіштік теңдеуді шешіңіз: $${base}^{x - ${shift}} = ${rhs}$`;
-        formula = `$a^{f(x)} = a^c \\iff f(x) = c$`;
-        solution = `$${base}^{x - ${shift}} = ${base}^{${p}} \\implies x - ${shift} = ${p} \\implies x = ${xVal}$.`;
-        answer = `$x = ${xVal}$`; distractors = [`$x = ${p}$`, `$x = ${p - shift}$`, `$x = ${xVal + 1}$`, `$x = ${rhs}$`];
-        criteria = 'Бірдей негізге келтіру әдісін дұрыс қолданады.';
-      } else if (topic === 'Алғашқы функция және интеграл') {
-        const n = pick([2, 3]), b = randInt(2, 4);
-        const val = (n === 2) ? b * b : Math.pow(b, 3);
-        const coeff = n;
-        problem = `Анықталған интегралды есептеңіз: $\\int_0^{${b}} ${coeff}x^{${n - 1}}\\,dx$`;
-        formula = `$\\int_a^b f(x)\\,dx = F(b) - F(a)$`;
-        solution = `$\\left. x^{${n}} \\right|_0^{${b}} = ${b}^{${n}} - 0 = ${val}$.`;
-        answer = `$${val}$`; distractors = [`$${val + 2}$`, `$${b * coeff}$`, `$${val / 2}$`, `$${val - 1}$`];
-        criteria = 'Ньютон–Лейбниц формуласын дұрыс қолданады.';
-      } else {
-        // Айналу денелері
-        const r = randInt(2, 5), h = randInt(3, 8);
-        const V = r * r * h;
-        problem = `Табан радиусы $R = ${r}$ см, биіктігі $H = ${h}$ см цилиндрдің көлемін табыңыз.`;
-        formula = `$V = \\pi R^2 H$`;
-        solution = `$V = \\pi \\cdot ${r}^2 \\cdot ${h} = ${V}\\pi\\text{ см}^3$.`;
-        answer = `$${V}\\pi\\text{ см}^3$`; distractors = [`$${2 * r * h}\\pi\\text{ см}^3$`, `$${r * h}\\pi\\text{ см}^3$`, `$${V + r}\\pi\\text{ см}^3$`, `$${V}\\text{ см}^3$`];
-        criteria = 'Айналу денесінің көлемін дұрыс есептейді.';
+      else if (topic === 'Екі айнымалысы бар теңдеулер жүйесі') {
+        const x = randInt(2, 6), y = randInt(1, 5);
+        const s = x + y, p = x * y;
+        if (level === 'A') {
+          problem = `Жүйенің $x \\ge y$ болатын шешімін табыңыз: $\\begin{cases} x + y = ${s} \\\\ xy = ${p} \\end{cases}$`;
+          formula = `Виет теоремасы бойынша $t^2 - ${s}t + ${p} = 0$`;
+          solution = `Түбірлері: $${Math.max(x, y)}$ және $${Math.min(x, y)}$. Жауабы: $(${Math.max(x, y)};\\; ${Math.min(x, y)})$.`;
+          answer = `$(${Math.max(x, y)};\\; ${Math.min(x, y)})$`;
+          distractors = [`$(${s};\\; ${p})$`, `$(${Math.max(x, y) + 1};\\; ${Math.min(x, y)})$`, `$(${-x};\\; ${-y})$`, `$(${x};\\; 0)$`];
+        } else {
+          const sq = x * x + y * y;
+          problem = `Жүйеден $x^2 + y^2$ өрнегінің мәнін табыңыз: $\\begin{cases} x + y = ${s} \\\\ xy = ${p} \\end{cases}$`;
+          formula = `$x^2 + y^2 = (x + y)^2 - 2xy$`;
+          solution = `$${s}^2 - 2 \\cdot ${p} = ${s * s} - ${2 * p} = ${sq}$.`;
+          answer = `$${sq}$`; distractors = [`$${s * s + 2 * p}$`, `$${s * s}$`, `$${sq + 2}$`, `$${p * p}$`];
+        }
+        criteria = 'Сызықтық емес теңдеулер жүйесін алмастыру және қысқаша көбейту арқылы шешеді.';
+      }
+
+      else if (topic === 'Векторлар және координаталар әдісі') {
+        const x1 = randInt(1, 6), y1 = randInt(-4, 5), x2 = randInt(-4, 6), y2 = randInt(1, 6);
+        if (level === 'A') {
+          const dot = x1 * x2 + y1 * y2;
+          problem = `$\\vec{a}(${x1};\\; ${y1})$ және $\\vec{b}(${x2};\\; ${y2})$ векторларының скаляр көбейтіндісін табыңыз.`;
+          formula = `$\\vec{a} \\cdot \\vec{b} = x_1 x_2 + y_1 y_2$`;
+          solution = `$${x1} \\cdot (${x2}) + (${y1}) \\cdot ${y2} = ${dot}$.`;
+          answer = `$${dot}$`; distractors = [`$${dot + 2}$`, `$${x1 + x2 + y1 + y2}$`, `$${-dot}$`, `$${dot - 3}$`];
+        } else if (level === 'B') {
+          const [dx, dy, len] = pick([[3, 4, 5], [6, 8, 10], [5, 12, 13]]);
+          const ax = randInt(-3, 4), ay = randInt(-3, 4), bx = ax + dx, by = ay + dy;
+          problem = `$A(${ax};\\; ${ay})$ және $B(${bx};\\; ${by})$ нүктелерінің арақашықтығын табыңыз.`;
+          formula = `$AB = \\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}$`;
+          solution = `$AB = \\sqrt{${dx}^2 + ${dy}^2} = ${len}$.`;
+          answer = `$${len}$`; distractors = [`$${dx + dy}$`, `$${len + 2}$`, `$${len * len}$`, `$${Math.abs(dx - dy)}$`];
+        } else {
+          const k = randInt(2, 5), m = -k * 2;
+          problem = `$\\vec{a}(${k};\\; 4)$ және $\\vec{b}(2;\\; n)$ векторлары перпендикуляр болатындай $n$ мәнін табыңыз.`;
+          formula = `$\\vec{a} \\perp \\vec{b} \\iff \\vec{a} \\cdot \\vec{b} = 0$`;
+          solution = `$${k} \\cdot 2 + 4n = 0 \\implies 4n = ${-2 * k} \\implies n = ${fmtFrac(-2 * k, 4)}$.`;
+          answer = `$n = ${fmtFrac(-2 * k, 4)}$`; distractors = [`$n = ${fmtFrac(2 * k, 4)}$`, `$n = ${k}$`, `$n = ${-k}$`, `$n = 0$`];
+        }
+        criteria = 'Векторлардың скаляр көбейтіндісі мен перпендикулярлық шартын қолданады.';
+      }
+
+      // ===================== 10-СЫНЫП =====================
+      else if (topic === 'Тригонометриялық теңдеулер мен теңсіздіктер') {
+        const k = randInt(2, 4);
+        if (level === 'A') {
+          const items = [
+            { p: '$\\cos x = \\frac{\\sqrt{2}}{2}$ теңдеуін шешіңіз.', f: '$x = \\pm\\arccos a + 2\\pi n$', s: '$x = \\pm\\frac{\\pi}{4} + 2\\pi n,\\; n \\in \\mathbb{Z}$.', a: '$\\pm\\frac{\\pi}{4} + 2\\pi n$', d: ['$\\pm\\frac{\\pi}{3} + 2\\pi n$', '$\\frac{\\pi}{4} + \\pi n$', '$\\pm\\frac{\\pi}{6} + 2\\pi n$', '$\\pi n$'] },
+            { p: '$\\sin x = \\frac{\\sqrt{3}}{2}$ теңдеуін шешіңіз.', f: '$x = (-1)^n \\arcsin a + \\pi n$', s: '$x = (-1)^n \\frac{\\pi}{3} + \\pi n,\\; n \\in \\mathbb{Z}$.', a: '$(-1)^n\\frac{\\pi}{3} + \\pi n$', d: ['$\\pm\\frac{\\pi}{3} + 2\\pi n$', '$(-1)^n\\frac{\\pi}{6} + \\pi n$', '$\\frac{\\pi}{3} + 2\\pi n$', '$\\pi n$'] },
+            { p: '$\\operatorname{tg} x = \\sqrt{3}$ теңдеуін шешіңіз.', f: '$x = \\operatorname{arctg} a + \\pi n$', s: '$x = \\frac{\\pi}{3} + \\pi n,\\; n \\in \\mathbb{Z}$.', a: '$\\frac{\\pi}{3} + \\pi n$', d: ['$\\frac{\\pi}{6} + \\pi n$', '$\\frac{\\pi}{3} + 2\\pi n$', '$\\pm\\frac{\\pi}{3} + \\pi n$', '$\\frac{\\pi}{4} + \\pi n$'] }
+          ];
+          const it = items[v % items.length];
+          problem = it.p; formula = it.f; solution = it.s; answer = it.a; distractors = it.d;
+        } else if (level === 'B') {
+          problem = `$2\\cos(${k}x) = 1$ теңдеуін шешіңіз.`;
+          formula = `$\\cos(${k}x) = \\frac{1}{2} \\implies ${k}x = \\pm\\frac{\\pi}{3} + 2\\pi n$`;
+          solution = `Екі жағын $${k}$-ға бөлсек: $x = \\pm\\frac{\\pi}{${3 * k}} + \\frac{2\\pi n}{${k}},\\; n \\in \\mathbb{Z}$.`;
+          answer = `$\\pm\\frac{\\pi}{${3 * k}} + \\frac{2\\pi n}{${k}}$`;
+          distractors = [`$\\pm\\frac{\\pi}{3} + 2\\pi n$`, `$\\pm\\frac{\\pi}{${3 * k}} + 2\\pi n$`, `$\\frac{\\pi}{${3 * k}} + \\pi n$`, `$\\pm\\frac{\\pi}{${2 * k}} + \\frac{\\pi n}{${k}}$`];
+        } else {
+          problem = `$2\\sin^2 x - 3\\sin x + 1 = 0$ теңдеуінің $[0;\\; \\pi]$ аралығындағы түбірлер санын табыңыз.`;
+          formula = `Жаңа айнымалы: $t = \\sin x \\in [-1; 1]$`;
+          solution = `$2t^2 - 3t + 1 = 0 \\implies t_1 = 1,\\; t_2 = 0.5$. $[0;\\pi]$-де: $x = \\frac{\\pi}{2},\\; \\frac{\\pi}{6},\\; \\frac{5\\pi}{6}$ (барлығы 3 түбір).`;
+          answer = `$3$`; distractors = [`$2$`, `$4$`, `$1$`, `$5$`];
+        }
+        criteria = 'Тригонометриялық теңдеулерді жалпы формула және алмастыру әдісімен шешеді.';
+      }
+
+      else if (topic === 'Функцияның туындысы') {
+        const a = randInt(2, 6), n = randInt(3, 5), b = randInt(2, 8);
+        if (level === 'A') {
+          problem = `$f(x) = ${a}x^{${n}} - ${b}x + 7$ функциясының туындысын табыңыз.`;
+          formula = `$(x^n)' = nx^{n-1},\\; C' = 0$`;
+          solution = `$f'(x) = ${a * n}x^{${n - 1}} - ${b}$.`;
+          answer = `$${a * n}x^{${n - 1}} - ${b}$`;
+          distractors = [`$${a * n}x^{${n}} - ${b}$`, `$${a}x^{${n - 1}} - ${b}$`, `$${a * n}x^{${n - 1}} + 7$`, `$${a * n}x^{${n - 1}}$`];
+        } else if (level === 'B') {
+          const x0 = randInt(1, 3), val = a * 2 * x0 - b;
+          problem = `$f(x) = ${a}x^2 - ${b}x + 3$ функциясының $x_0 = ${x0}$ нүктесіндегі туындысының мәнін табыңыз.`;
+          formula = `$f'(x) = ${2 * a}x - ${b}$`;
+          solution = `$f'(${x0}) = ${2 * a} \\cdot ${x0} - ${b} = ${val}$.`;
+          answer = `$${val}$`; distractors = [`$${val + 3}$`, `$${a * x0 * x0 - b * x0}$`, `$${val + b}$`, `$${-val}$`];
+        } else {
+          const k = randInt(2, 5);
+          problem = `$f(x) = (${k}x + 1)^3$ күрделі функциясының $x_0 = 0$ нүктесіндегі туындысын табыңыз.`;
+          formula = `$(u^n)' = n u^{n-1} \\cdot u'$`;
+          solution = `$f'(x) = 3(${k}x + 1)^2 \\cdot ${k} = ${3 * k}(${k}x + 1)^2$. $f'(0) = ${3 * k}$.`;
+          answer = `$${3 * k}$`; distractors = [`$3$`, `$${k}$`, `$${3 * k * k}$`, `$1$`];
+        }
+        criteria = 'Дәрежелік және күрделі функцияның туындысын табу ережелерін қолданады.';
+      }
+
+      else if (topic === 'Туындыны функцияны зерттеуге қолдану') {
+        const a = randInt(1, 4), x0 = randInt(2, 6);
+        if (level === 'A') {
+          const b = 2 * a * x0;
+          problem = `$f(x) = ${a}x^2 - ${b}x + 5$ функциясының кризистік (тұрақты) нүктесін табыңыз.`;
+          formula = `$f'(x) = 0$`;
+          solution = `$f'(x) = ${2 * a}x - ${b} = 0 \\implies x = ${x0}$.`;
+          answer = `$x = ${x0}$`; distractors = [`$x = ${-x0}$`, `$x = ${b}$`, `$x = ${x0 + 1}$`, `$x = 0$`];
+        } else {
+          const x1 = randInt(1, 3), x2 = x1 + 2;
+          const b = 3 * (x1 + x2), c = 6 * x1 * x2;
+          problem = `$f(x) = 2x^3 - ${b}x^2 + ${c}x - 4$ функциясының максимум нүктесін табыңыз.`;
+          formula = `$f'(x) = 6(x - x_1)(x - x_2) = 0$`;
+          solution = `$f'(x) = 6x^2 - ${2 * b}x + ${c} = 6(x - ${x1})(x - ${x2}) = 0$. Таңба $+$ тан $-$ ке $x = ${x1}$ нүктесінде ауысады.`;
+          answer = `$x_{max} = ${x1}$`; distractors = [`$x_{max} = ${x2}$`, `$x_{max} = ${-x1}$`, `$x_{max} = 0$`, `$x_{max} = ${x1 + x2}$`];
+        }
+        criteria = 'Туынды көмегімен функцияның экстремум нүктелерін анықтайды.';
+      }
+
+      else if (topic === 'Кеңістіктегі стереометрия (призма, пирамида)') {
+        const a = randInt(3, 9), h = randInt(4, 12);
+        if (level === 'A') {
+          const V = a * a * a;
+          problem = `Қыры $${a}$ см болатын кубтың көлемін табыңыз.`;
+          formula = `$V = a^3$`;
+          solution = `$V = ${a}^3 = ${V}\\text{ см}^3$.`;
+          answer = `$${V}\\text{ см}^3$`; distractors = [`$${6 * a * a}\\text{ см}^3$`, `$${a * a}\\text{ см}^3$`, `$${V + a}\\text{ см}^3$`, `$${3 * a}\\text{ см}^3$`];
+        } else if (level === 'B') {
+          const V = a * a * h;
+          problem = `Дұрыс төртбұрышты призманың табан қабырғасы $${a}$ см, биіктігі $${h}$ см. Көлемін табыңыз.`;
+          formula = `$V = S_{таб} \\cdot H = a^2 H$`;
+          solution = `$V = ${a}^2 \\cdot ${h} = ${V}\\text{ см}^3$.`;
+          answer = `$${V}\\text{ см}^3$`; distractors = [`$${4 * a * h}\\text{ см}^3$`, `$${a * h}\\text{ см}^3$`, `$${Math.round(V / 3)}\\text{ см}^3$`, `$${V + h}\\text{ см}^3$`];
+        } else {
+          const h3 = randInt(2, 6) * 3, V = (a * a * h3) / 3;
+          problem = `Дұрыс төртбұрышты пирамиданың табан қабырғасы $${a}$ см, биіктігі $${h3}$ см. Пирамиданың көлемін табыңыз.`;
+          formula = `$V = \\frac{1}{3} S_{таб} \\cdot H$`;
+          solution = `$V = \\frac{1}{3} \\cdot ${a}^2 \\cdot ${h3} = ${V}\\text{ см}^3$.`;
+          answer = `$${V}\\text{ см}^3$`; distractors = [`$${a * a * h3}\\text{ см}^3$`, `$${V * 2}\\text{ см}^3$`, `$${a * h3}\\text{ см}^3$`, `$${V + a}\\text{ см}^3$`];
+        }
+        criteria = 'Призма мен пирамиданың көлем формулаларын дұрыс қолданады.';
+      }
+
+      // ===================== 11-СЫНЫП =====================
+      else if (topic === 'Логарифм және оның қасиеттері') {
+        const base = pick([2, 3, 5]);
+        if (level === 'A') {
+          const p = randInt(2, 4), q = randInt(1, 3), ans = p + q;
+          problem = `Өрнектің мәнін есептеңіз: $\\log_{${base}} ${Math.pow(base, p)} + \\log_{${base}} ${Math.pow(base, q)}$`;
+          formula = `$\\log_a a^n = n$`;
+          solution = `$${p} + ${q} = ${ans}$.`;
+          answer = `$${ans}$`; distractors = [`$${p * q}$`, `$${Math.pow(base, ans)}$`, `$${ans + 1}$`, `$${p - q}$`];
+        } else if (level === 'B') {
+          const k = randInt(2, 5), m = randInt(1, 3);
+          const ans = k - m;
+          problem = `Логарифм қасиеттерін қолданып есептеңіз: $\\log_{${base}} ${Math.pow(base, k)} - \\log_{${base}} ${Math.pow(base, m)}$`;
+          formula = `$\\log_a x - \\log_a y = \\log_a \\frac{x}{y}$`;
+          solution = `$\\log_{${base}} \\frac{${Math.pow(base, k)}}{${Math.pow(base, m)}} = \\log_{${base}} ${Math.pow(base, ans)} = ${ans}$.`;
+          answer = `$${ans}$`; distractors = [`$${k + m}$`, `$${Math.pow(base, ans)}$`, `$${ans + 1}$`, `$${-ans}$`];
+        } else {
+          const p = randInt(2, 4), ans = Math.pow(base, p) + p;
+          problem = `Негізгі логарифмдік тепе-теңдікпен есептеңіз: $${base}^{\\log_{${base}} ${Math.pow(base, p)}} + \\log_{${base}} ${Math.pow(base, p)}$`;
+          formula = `$a^{\\log_a b} = b$`;
+          solution = `$${Math.pow(base, p)} + ${p} = ${ans}$.`;
+          answer = `$${ans}$`; distractors = [`$${2 * p}$`, `$${Math.pow(base, p)}$`, `$${ans + base}$`, `$${Math.pow(base, p) * p}$`];
+        }
+        criteria = 'Логарифмнің негізгі қасиеттері мен тепе-теңдігін дұрыс қолданады.';
+      }
+
+      else if (topic === 'Логарифмдік теңдеулер мен теңсіздіктер') {
+        const base = pick([2, 3]);
+        if (level === 'A') {
+          const exp = randInt(2, 3), shift = randInt(1, 7), xVal = Math.pow(base, exp) + shift;
+          problem = `Логарифмдік теңдеуді шешіңіз: $\\log_{${base}}(x - ${shift}) = ${exp}$`;
+          formula = `$\\log_a b = c \\iff b = a^c\\; (b > 0)$`;
+          solution = `ММЖ: $x > ${shift}$. $x - ${shift} = ${base}^{${exp}} \\implies x = ${xVal}$.`;
+          answer = `$x = ${xVal}$`; distractors = [`$x = ${Math.pow(base, exp) - shift}$`, `$x = ${base * exp + shift}$`, `$x = ${xVal + 1}$`, `$x = ${shift}$`];
+        } else if (level === 'B') {
+          const shift = randInt(1, 5), upper = shift + 4;
+          problem = `Логарифмдік теңсіздікті шешіңіз: $\\log_{0.5}(x - ${shift}) > -2$`;
+          formula = `$0 < a < 1$ болғанда теңсіздік таңбасы өзгереді, әрі ММЖ: $x - ${shift} > 0$`;
+          solution = `$0 < x - ${shift} < (0.5)^{-2} = 4 \\implies ${shift} < x < ${upper}$.`;
+          answer = `$(${shift};\\; ${upper})$`;
+          distractors = [`$(${upper};\\; +\\infty)$`, `$(-\\infty;\\; ${upper})$`, `$[${shift};\\; ${upper}]$`, `$(0;\\; ${upper})$`];
+        } else {
+          // Extraneous root trap (ММЖ)
+          const k = randInt(1, 3);
+          const xGood = k + 4, xBad = k - 2;
+          problem = `ММЖ шартын ескеріп шешіңіз: $\\log_2(x - ${k}) + \\log_2(x - ${k + 2}) = 3$`;
+          formula = `ММЖ: $x > ${k + 2}$; $(x - ${k})(x - ${k + 2}) = 2^3 = 8$`;
+          solution = `Квадрат теңдеуден $x_1 = ${xGood},\\; x_2 = ${xBad}$. ММЖ бойынша $x = ${xBad}$ бөгде түбір. Жауабы: $x = ${xGood}$.`;
+          answer = `$x = ${xGood}$`; distractors = [`$x_1 = ${xGood};\\; x_2 = ${xBad}$`, `$x = ${xBad}$`, `$x = ${xGood + 1}$`, `Шешімі жоқ`];
+        }
+        criteria = 'ММЖ (ОДЗ) шартын ескере отырып логарифмдік теңдеулер мен теңсіздіктерді шешеді.';
+      }
+
+      else if (topic === 'Көрсеткіштік теңдеулер') {
+        const base = pick([2, 3, 5]);
+        if (level === 'A') {
+          const p = randInt(2, 4), shift = randInt(1, 6), xVal = p + shift;
+          problem = `Көрсеткіштік теңдеуді шешіңіз: $${base}^{x - ${shift}} = ${Math.pow(base, p)}$`;
+          formula = `$a^{f(x)} = a^c \\iff f(x) = c$`;
+          solution = `$x - ${shift} = ${p} \\implies x = ${xVal}$.`;
+          answer = `$x = ${xVal}$`; distractors = [`$x = ${p}$`, `$x = ${p - shift}$`, `$x = ${xVal + 1}$`, `$x = ${Math.pow(base, p)}$`];
+        } else if (level === 'B') {
+          const xVal = randInt(1, 3), rhs = Math.pow(2, xVal + 1) + Math.pow(2, xVal);
+          problem = `Теңдеуді шешіңіз: $2^{x + 1} + 2^x = ${rhs}$`;
+          formula = `Ортақ көбейткішті жақша сыртына шығару: $2^x(2 + 1) = ${rhs}$`;
+          solution = `$3 \\cdot 2^x = ${rhs} \\implies 2^x = ${Math.pow(2, xVal)} \\implies x = ${xVal}$.`;
+          answer = `$x = ${xVal}$`; distractors = [`$x = ${xVal + 1}$`, `$x = ${xVal - 1}$`, `$x = ${rhs / 3}$`, `$x = 0$`];
+        } else {
+          const r1 = 2, r2 = 1; // 2^x = 4 or 2^x = 2
+          problem = `Жаңа айнымалы енгізіп шешіңіз: $4^x - 6 \\cdot 2^x + 8 = 0$`;
+          formula = `$t = 2^x > 0 \\implies t^2 - 6t + 8 = 0$`;
+          solution = `$t_1 = 4 \\implies x_1 = 2$; $t_2 = 2 \\implies x_2 = 1$.`;
+          answer = `$x_1 = 1;\\; x_2 = 2$`; distractors = [`$x_1 = 2;\\; x_2 = 4$`, `$x = 2$`, `$x_1 = -1;\\; x_2 = 2$`, `$x = 1$`];
+        }
+        criteria = 'Көрсеткіштік теңдеулерді ортақ негізге келтіру және алмастыру әдісімен шешеді.';
+      }
+
+      else {
+        // Алғашқы функция және анықталған интеграл
+        if (level === 'A') {
+          const n = pick([2, 3]), b = randInt(2, 4), val = Math.pow(b, n);
+          problem = `Анықталған интегралды есептеңіз: $\\int_0^{${b}} ${n}x^{${n - 1}}\\,dx$`;
+          formula = `$\\int_a^b f(x)\\,dx = F(b) - F(a)$`;
+          solution = `$\\left. x^{${n}} \\right|_0^{${b}} = ${b}^{${n}} - 0 = ${val}$.`;
+          answer = `$${val}$`; distractors = [`$${val + 2}$`, `$${b * n}$`, `$${val / 2}$`, `$${val - 1}$`];
+        } else if (level === 'B') {
+          const a = randInt(1, 2), b = a + randInt(1, 2);
+          const val = (b * b * b - a * a * a) + (b - a);
+          problem = `Интегралды есептеңіз: $\\int_{${a}}^{${b}} (3x^2 + 1)\\,dx$`;
+          formula = `$F(x) = x^3 + x$`;
+          solution = `$(${b}^3 + ${b}) - (${a}^3 + ${a}) = ${b * b * b + b} - ${a * a * a + a} = ${val}$.`;
+          answer = `$${val}$`; distractors = [`$${val + 1}$`, `$${b * b * b - a * a * a}$`, `$${val - 2}$`, `$${b * b * b + b}$`];
+        } else {
+          const b = randInt(2, 4), val = (b * b * b) / 3;
+          const b3 = pick([3, 6]), ans = (b3 * b3 * b3) / 3;
+          problem = `$y = x^2$ параболасы, $Ox$ осі және $x = 0$, $x = ${b3}$ түзулерімен шектелген қисықсызықты трапецияның ауданын табыңыз.`;
+          formula = `$S = \\int_0^{${b3}} x^2\\,dx = \\left.\\frac{x^3}{3}\\right|_0^{${b3}}$`;
+          solution = `$S = \\frac{${b3}^3}{3} = ${ans}$.`;
+          answer = `$${ans}$`; distractors = [`$${b3 * b3}$`, `$${b3 * b3 * b3}$`, `$${ans + 3}$`, `$${ans / 2}$`];
+        }
+        criteria = 'Ньютон–Лейбниц формуласын және интегралдың геометриялық мағынасын қолданады.';
       }
 
       return { problem, formula, solution, answer, criteria, distractors, grade, topic, level };
@@ -1496,7 +1963,7 @@
     const LS_TESTS = 'ai_math_lab_tests_v2';
     const LS_STATS = 'ai_math_lab_stats_v2';
     const LS_API = 'ai_math_lab_gemini_key';
-
+    const LS_HOME_PHOTO = 'ai_math_lab_home_photo_v2';
     let userProfile = loadJSON(LS_PROFILE, {
       name: '',
       role: 'Оқушы',
@@ -1523,7 +1990,64 @@
     }
 
     // =========================================================
-    // 4. NAVIGATION & UI HELPERS
+    // 5. HOME PHOTO UPLOAD (COMPRESSED TO LOCALSTORAGE)
+    // =========================================================
+    function loadHomePhoto() {
+      const saved = localStorage.getItem(LS_HOME_PHOTO);
+      const wrap = document.getElementById('home-photo-preview-wrap');
+      const img = document.getElementById('home-photo-img');
+      const defVis = document.getElementById('home-default-visual');
+      const resetBtn = document.getElementById('home-photo-reset-btn');
+      if (saved) {
+        img.src = saved;
+        wrap.classList.remove('hidden');
+        defVis.classList.add('hidden');
+        resetBtn.classList.remove('hidden');
+      } else {
+        img.src = '';
+        wrap.classList.add('hidden');
+        defVis.classList.remove('hidden');
+        resetBtn.classList.add('hidden');
+      }
+    }
+
+    function handleHomePhotoUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const imgObj = new Image();
+        imgObj.onload = function() {
+          const maxW = 900;
+          const scale = imgObj.width > maxW ? maxW / imgObj.width : 1;
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.round(imgObj.width * scale);
+          canvas.height = Math.round(imgObj.height * scale);
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(imgObj, 0, 0, canvas.width, canvas.height);
+          try {
+            const compressed = canvas.toDataURL('image/jpeg', 0.82);
+            localStorage.setItem(LS_HOME_PHOTO, compressed);
+            loadHomePhoto();
+            showToast('Сурет басты бетке сәтті сақталды!');
+          } catch (err) {
+            showToast('Сурет өлшемі тым үлкен, кішірек файл таңдаңыз', 'info');
+          }
+        };
+        imgObj.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+      event.target.value = '';
+    }
+
+    function resetHomePhoto() {
+      localStorage.removeItem(LS_HOME_PHOTO);
+      loadHomePhoto();
+      showToast('Сурет өшірілді, әдепкі көрініс қайтарылды');
+    }
+
+    // =========================================================
+    // 5B. PROFILE & DASHBOARD SYNC
     // =========================================================
     const VIEW_TITLES = {
       home: 'Басты бет',
@@ -1610,12 +2134,40 @@
     }
 
     // =========================================================
-    // 5. PROFILE & DASHBOARD SYNC
+    // 6. AI TASK GENERATOR (STRICTLY ZERO-DUPLICATE)
     // =========================================================
-    function getInitials(name) {
-      if (!name || !name.trim()) return 'ҚЛ';
-      const parts = name.trim().split(/\s+/);
-      return (parts[0][0] + (parts[1] ? parts[1][0] : '')).toUpperCase();
+    function generateAITasks() {
+      const grade = document.getElementById('gen-grade').value;
+      const topic = document.getElementById('gen-topic').value;
+      const levelSel = document.getElementById('gen-level').value;
+      const count = parseInt(document.getElementById('gen-count').value, 10);
+      const format = document.getElementById('gen-format').value;
+
+      const rawBatch = generateUniqueBatch(grade, topic, levelSel, count, true);
+      const list = rawBatch.map((base, i) => {
+        let options = null;
+        let finalAns = base.answer;
+        if (format === 'ҰБТ тесті (A–E нұсқалары)') {
+          const letters = ['A', 'B', 'C', 'D', 'E'];
+          const optObj = makeOptions(base.answer, base.distractors, 5);
+          options = optObj.options.map((v, idx) => `${letters[idx]}) ${v}`);
+          finalAns = `${letters[optObj.correctIndex]}) ${base.answer}`;
+        }
+        return {
+          id: 'tk-' + Date.now() + '-' + i,
+          ...base,
+          format,
+          options,
+          answer: finalAns,
+          selectedForWord: true
+        };
+      });
+
+      tasks = list;
+      appStats.generatedCount += count;
+      saveJSON(LS_STATS, appStats);
+      renderTasks();
+      showToast(`${grade} • «${topic}» бойынша ${count} бірегей тапсырма жасалды!`);
     }
 
     function syncProfileUI() {
@@ -1819,10 +2371,28 @@
       const idx = tasks.findIndex(x => x.id === id);
       if (idx === -1) return;
       const old = tasks[idx];
-      const fresh = generateMathProblem(old.grade, old.topic, old.level);
-      tasks[idx] = { ...old, ...fresh };
+      const existingSigs = new Set(tasks.map(t => normalizeSig(t.problem)));
+      let fresh = null;
+      for (let attempt = 0; attempt < 35; attempt++) {
+        const cand = generateMathProblem(old.grade, old.topic, old.level, attempt % 3);
+        const sig = normalizeSig(cand.problem);
+        if (!existingSigs.has(sig) && !sessionSeenSignatures.has(sig)) {
+          fresh = cand;
+          sessionSeenSignatures.add(sig);
+          break;
+        }
+      }
+      if (!fresh) fresh = generateMathProblem(old.grade, old.topic, old.level);
+      let options = null, finalAns = fresh.answer;
+      if (old.format === 'ҰБТ тесті (A–E нұсқалары)') {
+        const letters = ['A', 'B', 'C', 'D', 'E'];
+        const optObj = makeOptions(fresh.answer, fresh.distractors, 5);
+        options = optObj.options.map((v, idx2) => `${letters[idx2]}) ${v}`);
+        finalAns = `${letters[optObj.correctIndex]}) ${fresh.answer}`;
+      }
+      tasks[idx] = { ...old, ...fresh, options, answer: finalAns };
       renderTasks();
-      showToast('Жаңа ұқсас есеп жасалды!');
+      showToast('Жаңа бірегей есеп жасалды!');
     }
     function sendSelectedTasksToWord() {
       const sel = tasks.filter(t => t.selectedForWord);
@@ -1869,14 +2439,22 @@
       activeQuizGrade = grade;
       renderQuizGradePills();
       const topics = CURRICULUM[grade];
-      const levelsPlan = [
-        'A','A','A','A','A',
-        'B','B','B','B','B',
-        'C','C','C','C','C'
-      ];
+      const levelsPlan = ['A','A','A','A','A','B','B','B','B','B','C','C','C','C','C'];
+      const usedSigs = new Set();
+
       quizQuestions = levelsPlan.map((lvl, i) => {
         const topic = topics[i % topics.length];
-        const p = generateMathProblem(grade, topic, lvl);
+        let p = null;
+        for (let attempt = 0; attempt < 35; attempt++) {
+          const cand = generateMathProblem(grade, topic, lvl, (i + attempt) % 3);
+          const sig = normalizeSig(cand.problem);
+          if (!usedSigs.has(sig)) {
+            p = cand;
+            usedSigs.add(sig);
+            break;
+          }
+        }
+        if (!p) p = generateMathProblem(grade, topic, lvl);
         const { options, correctIndex } = makeOptions(p.answer, p.distractors, 4);
         return { index: i, ...p, options, correctIndex };
       });
@@ -2062,8 +2640,56 @@
     }
 
     // =========================================================
-    // 8. WORD EXPORT
+    // 8. WORD EXPORT (ZERO DUPLICATES + CLEAN MATH SYMBOLS)
     // =========================================================
+    function latexToWordHtml(str) {
+      if (!str) return '';
+      let s = String(str).replace(/\$/g, '');
+      s = s.replace(/\\begin\{cases\}([\s\S]*?)\\end\{cases\}/g, (_, inner) => {
+        return '{ ' + inner.replace(/\\\\/g, ' ; ') + ' }';
+      });
+      s = s.replace(/\\frac\{([^}]+)\}\{([^}]+)\}/g, '($1)/($2)');
+      s = s.replace(/\\sqrt\{([^}]+)\}/g, '√($1)');
+      s = s.replace(/\\int_([^ \^]+)\^\{([^}]+)\}/g, '∫<sub>$1</sub><sup>$2</sup>');
+      s = s.replace(/\\int_\{([^}]+)\}\^\{([^}]+)\}/g, '∫<sub>$1</sub><sup>$2</sup>');
+      s = s.replace(/\\log_\{([^}]+)\}/g, 'log<sub>$1</sub>');
+      s = s.replace(/\\log_([0-9a-zA-Z]+)/g, 'log<sub>$1</sub>');
+      s = s.replace(/\^\{([^}]+)\}/g, '<sup>$1</sup>');
+      s = s.replace(/\^([0-9a-zA-Z]+)/g, '<sup>$1</sup>');
+      s = s.replace(/_\{([^}]+)\}/g, '<sub>$1</sub>');
+      s = s.replace(/_([0-9a-zA-Z]+)/g, '<sub>$1</sub>');
+      s = s
+        .replace(/\\cdot/g, ' · ')
+        .replace(/\\pm/g, ' ± ')
+        .replace(/\\le/g, ' ≤ ')
+        .replace(/\\ge/g, ' ≥ ')
+        .replace(/\\neq/g, ' ≠ ')
+        .replace(/\\implies/g, ' ⇒ ')
+        .replace(/\\iff/g, ' ⇔ ')
+        .replace(/\\infty/g, '∞')
+        .replace(/\\pi/g, 'π')
+        .replace(/\\alpha/g, 'α')
+        .replace(/\\beta/g, 'β')
+        .replace(/\\gamma/g, 'γ')
+        .replace(/\\circ/g, '°')
+        .replace(/\\cup/g, ' ∪ ')
+        .replace(/\\in/g, ' ∈ ')
+        .replace(/\\perp/g, ' ⊥ ')
+        .replace(/\\mathbb\{Z\}/g, 'ℤ')
+        .replace(/\\mathbb\{R\}/g, 'ℝ')
+        .replace(/\\operatorname\{tg\}/g, 'tg')
+        .replace(/\\sin/g, 'sin')
+        .replace(/\\cos/g, 'cos')
+        .replace(/\\vec\{([^}]+)\}/g, '$1⃗')
+        .replace(/\\text\{([^}]+)\}/g, '$1')
+        .replace(/\\left\./g, '')
+        .replace(/\\right\|/g, '|')
+        .replace(/\\;/g, ' ')
+        .replace(/\\,/g, ' ')
+        .replace(/\\/g, '');
+      return s;
+    }
+
     function selectWordTemplate(tpl) {
       ['worksheet', 'test', 'teacher'].forEach(t => {
         document.getElementById(`tpl-${t}`).className = t === tpl
@@ -2087,13 +2713,9 @@
       const topic = document.getElementById('word-topic').value;
       const lvlSel = document.getElementById('word-level').value;
       const count = parseInt(document.getElementById('word-count').value, 10);
-      const levels = lvlSel === 'ALL' ? ['A', 'B', 'C'] : [lvlSel];
-      wordTasks = [];
-      for (let i = 0; i < count; i++) {
-        wordTasks.push(generateMathProblem(grade, topic, levels[i % levels.length]));
-      }
+      wordTasks = generateUniqueBatch(grade, topic, lvlSel, count, true);
       updateWordPreview();
-      showToast(`${grade} • «${topic}» бойынша ${count} есеп Word құжатына толтырылды!`);
+      showToast(`${grade} • «${topic}» бойынша ${count} бірегей есеп Word құжатына толтырылды!`);
     }
 
     function buildWordInnerHTML(forExport = false) {
@@ -2108,6 +2730,10 @@
       const showCrit = document.getElementById('word-opt-criteria').checked;
 
       if (wordTasks.length === 0) {
+        wordTasks = generateUniqueBatch(grade, topic, document.getElementById('word-level').value || 'ALL', 5, false);
+      }
+      document.getElementById('word-task-counter').textContent = `${wordTasks.length} тапсырма`;
+      const clean = s => forExport ? latexToWordHtml(s) : s;
         for (let i = 0; i < 5; i++) wordTasks.push(generateMathProblem(grade, topic, ['A','B','C'][i % 3]));
       }
       document.getElementById('word-task-counter').textContent = `${wordTasks.length} тапсырма`;
@@ -2491,6 +3117,7 @@
     // =========================================================
     window.addEventListener('DOMContentLoaded', () => {
       document.getElementById('word-date').value = new Date().toISOString().slice(0, 10);
+      loadHomePhoto();
       populateTopicsForSelect('gen-grade', 'gen-topic');
       populateTopicsForSelect('word-grade', 'word-topic');
       syncProfileUI();
