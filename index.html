@@ -230,6 +230,18 @@
                   <strong>AI MATH LAB</strong> — 5-тен 11-сыныпқа дейінгі мектеп математикасы бойынша деңгейлік (A, B, C) тапсырмалар генерациялайтын, 15 сұрақтық диагностика арқылы білім деңгейін анықтайтын, GeoGebra-да графиктерді визуализациялайтын және дайын Word құжатын әзірлейтін заманауи цифрлық зертхана.
                 </p>
                 <div class="flex flex-wrap gap-3 pt-1">
+                  <button onclick="switchView('generator')" class="px-5 py-3 rounded-xl bg-gradient-to-r from-violet-600 to-blue-600 hover:from-violet-500 hover:to-blue-500 text-white font-bold text-sm shadow-lg shadow-violet-600/25 flex items-center gap-2 transition-all">
+                    <span>Тапсырма құрастыру</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                  </button>
+                  <button onclick="switchView('adaptive')" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 text-white font-semibold text-sm transition-all">
+                    Деңгей анықтау тесті
+                  </button>
+                  <button onclick="switchView('dashboard')" class="px-5 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 font-semibold text-sm transition-all">
+                    Жұмыс панелі
+                  </button>
+                </div>
+              </div>
               <!-- Interactive Visual Showcase Card + Custom Photo Upload -->
               <div class="lg:col-span-5">
                 <div class="rounded-2xl bg-navy-950/90 border border-white/10 p-5 space-y-4 shadow-2xl">
@@ -2170,6 +2182,14 @@
       showToast(`${grade} • «${topic}» бойынша ${count} бірегей тапсырма жасалды!`);
     }
 
+    function getInitials(name) {
+      const clean = (name || '').trim();
+      if (!clean) return 'ҚЛ';
+      const parts = clean.split(/\s+/);
+      if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
+      return clean.slice(0, 2).toUpperCase();
+    }
+
     function syncProfileUI() {
       const displayName = userProfile.name.trim() || 'Қолданушы';
       const initials = getInitials(userProfile.name);
@@ -2263,46 +2283,6 @@
     function openTestForProfileGrade() {
       switchView('adaptive');
       startDiagnosticTest(userProfile.grade);
-    }
-
-    // =========================================================
-    // 6. AI TASK GENERATOR
-    // =========================================================
-    function generateAITasks() {
-      const grade = document.getElementById('gen-grade').value;
-      const topic = document.getElementById('gen-topic').value;
-      const levelSel = document.getElementById('gen-level').value;
-      const count = parseInt(document.getElementById('gen-count').value, 10);
-      const format = document.getElementById('gen-format').value;
-      const levels = levelSel === 'ALL' ? ['A', 'B', 'C'] : [levelSel];
-
-      const list = [];
-      for (let i = 0; i < count; i++) {
-        const lvl = levels[i % levels.length];
-        const base = generateMathProblem(grade, topic, lvl);
-        let options = null;
-        let finalAns = base.answer;
-        if (format === 'ҰБТ тесті (A–E нұсқалары)') {
-          const letters = ['A', 'B', 'C', 'D', 'E'];
-          const optObj = makeOptions(base.answer, base.distractors, 5);
-          options = optObj.options.map((v, idx) => `${letters[idx]}) ${v}`);
-          finalAns = `${letters[optObj.correctIndex]}) ${base.answer}`;
-        }
-        list.push({
-          id: 'tk-' + Date.now() + '-' + i,
-          ...base,
-          format,
-          options,
-          answer: finalAns,
-          selectedForWord: true
-        });
-      }
-
-      tasks = list;
-      appStats.generatedCount += count;
-      saveJSON(LS_STATS, appStats);
-      renderTasks();
-      showToast(`${grade} • «${topic}» бойынша ${count} тапсырма жасалды!`);
     }
 
     function renderTasks() {
@@ -2734,10 +2714,6 @@
       }
       document.getElementById('word-task-counter').textContent = `${wordTasks.length} тапсырма`;
       const clean = s => forExport ? latexToWordHtml(s) : s;
-        for (let i = 0; i < 5; i++) wordTasks.push(generateMathProblem(grade, topic, ['A','B','C'][i % 3]));
-      }
-      document.getElementById('word-task-counter').textContent = `${wordTasks.length} тапсырма`;
-      const clean = s => forExport ? s.replace(/\$/g, '') : s;
 
       let html = `
         <div style="text-align:center; border-bottom: 2px solid #1e293b; padding-bottom: 10px; margin-bottom: 14px;">
@@ -3108,7 +3084,7 @@
     }
     function clearApiKey() {
       localStorage.removeItem(LS_API);
-      document.getElementById('api-status-text').textContent = 'AI ONLINE • Автономды';
+      document.getElementById('ai-status-text').textContent = 'AI ONLINE • Автономды';
       closeApiModal(); showToast('Автономды режимге ауыстырылды');
     }
 
